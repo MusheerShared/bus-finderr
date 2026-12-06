@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import { eq, sql } from "drizzle-orm";
-import type { BusRoute, BusStopRecord } from "../../src/lib/busRouteSearch";
+import type { BusRoute, BusStopRecord } from "../src/lib/busRouteSearch";
 import { db } from "../src/db";
 import {
   dataVersions,
@@ -14,7 +14,7 @@ import { cellCenter, coverageForStop } from "../src/lib/hex";
 
 type Source = "override" | "cache" | "manual";
 
-const root = new URL("../../", import.meta.url);
+const root = new URL("../", import.meta.url);
 const readJson = async (name: string) =>
   JSON.parse(await fs.readFile(new URL(name, root), "utf8")) as unknown;
 

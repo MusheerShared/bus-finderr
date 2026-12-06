@@ -11,7 +11,7 @@ function naturalCompare(a: string, b: string): number {
   return a.localeCompare(b);
 }
 
-import type { BusRoute, BusStopRecord } from "../../src/lib/busRouteSearch";
+import type { BusRoute, BusStopRecord } from "../src/lib/busRouteSearch";
 import { db } from "../src/db";
 import { hexStopCoverage, routeStops, routes, stops } from "../src/db/schema";
 
