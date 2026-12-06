@@ -21,7 +21,10 @@ const GOOGLE_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY;
 
 /** Fix common spellings and make sure the city is in the query. */
 function normalise(q: string): string {
-  const fixed = q.trim().replace(/\bmangl?(?:o|a)re\b/gi, "Mangaluru").replace(/\bmangaluru\b/gi, "Mangaluru");
+  const fixed = q
+    .trim()
+    .replace(/\bmangl?(?:o|a)re\b/gi, "Mangaluru")
+    .replace(/\bmangaluru\b/gi, "Mangaluru");
   return /mangaluru/i.test(fixed) ? fixed : `${fixed}, Mangaluru`;
 }
 
@@ -45,7 +48,9 @@ async function viaNominatim(q: string, signal?: AbortSignal): Promise<Place[]> {
     "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=in" +
     `&viewbox=${BOX.west},${BOX.north},${BOX.east},${BOX.south}&bounded=1` +
     `&q=${encodeURIComponent(q)}`;
-  const rows = (await (await fetch(url, { signal, headers: { Accept: "application/json" } })).json()) as any[];
+  const rows = (await (
+    await fetch(url, { signal, headers: { Accept: "application/json" } })
+  ).json()) as any[];
   return rows.map((r) => ({
     label: r.name || String(r.display_name).split(",")[0],
     sub: r.display_name as string,
@@ -53,11 +58,16 @@ async function viaNominatim(q: string, signal?: AbortSignal): Promise<Place[]> {
   }));
 }
 
-export async function searchPlaces(query: string, signal?: AbortSignal): Promise<Place[]> {
+export async function searchPlaces(
+  query: string,
+  signal?: AbortSignal,
+): Promise<Place[]> {
   const q = normalise(query);
   if (query.trim().length < 3) return [];
   try {
-    return GOOGLE_KEY ? await viaGoogle(q, signal) : await viaNominatim(q, signal);
+    return GOOGLE_KEY
+      ? await viaGoogle(q, signal)
+      : await viaNominatim(q, signal);
   } catch (err) {
     if ((err as Error).name === "AbortError") throw err;
     return [];

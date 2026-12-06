@@ -5,7 +5,7 @@ import type {
   BusStopRecord,
   DirectRouteOption,
   IndirectRouteOption,
-} from "../../../src/lib/busRouteSearch";
+} from "@/lib/busRouteSearch";
 
 export type LatLng = [number, number];
 
@@ -67,7 +67,10 @@ function stopPoint(db: StopDb, name: string): LatLng | null {
  * which almost always means the stop was geocoded to the wrong place.
  * First and last stop (board / get off) are always kept.
  */
-function removeSpikes(all: StopPoint[]): { kept: StopPoint[]; dropped: string[] } {
+function removeSpikes(all: StopPoint[]): {
+  kept: StopPoint[];
+  dropped: string[];
+} {
   if (all.length < 3) return { kept: all, dropped: [] };
   const kept: StopPoint[] = [all[0]];
   const dropped: string[] = [];
@@ -75,7 +78,8 @@ function removeSpikes(all: StopPoint[]): { kept: StopPoint[]; dropped: string[] 
     const prev = kept[kept.length - 1];
     const cur = all[i];
     const next = all[i + 1];
-    const detour = dist(prev.p, cur.p) + dist(cur.p, next.p) - dist(prev.p, next.p);
+    const detour =
+      dist(prev.p, cur.p) + dist(cur.p, next.p) - dist(prev.p, next.p);
     if (detour > 3000) dropped.push(cur.name);
     else kept.push(cur);
   }
@@ -83,7 +87,12 @@ function removeSpikes(all: StopPoint[]): { kept: StopPoint[]; dropped: string[] 
   return { kept, dropped };
 }
 
-function walk(fromLabel: string, from: LatLng, toLabel: string, to: LatLng): WalkLeg {
+function walk(
+  fromLabel: string,
+  from: LatLng,
+  toLabel: string,
+  to: LatLng,
+): WalkLeg {
   const meters = Math.round(dist(from, to) * DETOUR);
   return {
     kind: "walk",
@@ -101,7 +110,8 @@ function bus(db: StopDb, busNumber: string, stops: string[]): BusLeg {
     .map((name) => ({ name, p: stopPoint(db, name) }))
     .filter((x): x is StopPoint => x.p !== null);
   const { kept, dropped } = removeSpikes(withCoords);
-  if (dropped.length) console.warn(`Bus ${busNumber}: stop coordinates look wrong for`, dropped);
+  if (dropped.length)
+    console.warn(`Bus ${busNumber}: stop coordinates look wrong for`, dropped);
   return {
     kind: "bus",
     bus: busNumber,
@@ -136,7 +146,12 @@ function assemble(
 
   const moving = legs.reduce((sum, leg) => sum + leg.mins, 0);
   const waiting = FIRST_WAIT_MINS + (busLegs.length - 1) * TRANSFER_WAIT_MINS;
-  return { id, legs, totalMins: moving + waiting, transfers: busLegs.length - 1 };
+  return {
+    id,
+    legs,
+    totalMins: moving + waiting,
+    transfers: busLegs.length - 1,
+  };
 }
 
 export function buildItineraries(
@@ -150,19 +165,30 @@ export function buildItineraries(
   const out: Itinerary[] = [];
 
   direct.forEach((o, i) => {
-    const it = assemble(`d-${i}-${o.busNumber}`, db, origin, originLabel, destination, [
-      bus(db, o.busNumber, o.stops),
-    ]);
+    const it = assemble(
+      `d-${i}-${o.busNumber}`,
+      db,
+      origin,
+      originLabel,
+      destination,
+      [bus(db, o.busNumber, o.stops)],
+    );
     if (it) out.push(it);
   });
 
   indirect.forEach((o, i) => {
-    const it = assemble(`i-${i}-${o.leg1Bus}-${o.leg2Bus}`, db, origin, originLabel, destination, [
-      bus(db, o.leg1Bus, o.leg1.stops),
-      bus(db, o.leg2Bus, o.leg2.stops),
-    ]);
+    const it = assemble(
+      `i-${i}-${o.leg1Bus}-${o.leg2Bus}`,
+      db,
+      origin,
+      originLabel,
+      destination,
+      [bus(db, o.leg1Bus, o.leg1.stops), bus(db, o.leg2Bus, o.leg2.stops)],
+    );
     if (it) out.push(it);
   });
 
-  return out.sort((a, b) => a.transfers - b.transfers || a.totalMins - b.totalMins);
+  return out.sort(
+    (a, b) => a.transfers - b.transfers || a.totalMins - b.totalMins,
+  );
 }

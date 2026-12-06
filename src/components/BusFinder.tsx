@@ -2,20 +2,53 @@
 
 /** Google-Maps-style bus finder: From/To search + step-by-step itinerary on the left, map on the right. */
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import MangaluruHexMap from "./MangaluruHexMap";
-import { BUS_COLORS } from "./MangaluruHexMapInner";
-import { buildItineraries, type BusLeg, type Itinerary, type LatLng } from "@/lib/itinerary";
-import { searchPlaces, type Place } from "@/lib/geocode";
 import {
-  searchMangaluruBuses,
-  setBusData,
+  AlertCircle,
+  ArrowRight,
+  Bus,
+  ChevronDown,
+  ChevronRight,
+  Clock3,
+  Footprints,
+  ListFilter,
+  LoaderCircle,
+  LocateFixed,
+  type LucideIcon,
+  MapPin,
+  Moon,
+  Search,
+  Sun,
+} from "lucide-react";
+import {
+  type CSSProperties,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { BUS_COLORS } from "@/lib/bus-colors";
+import { type Place, searchPlaces } from "@/lib/geocode";
+import {
+  type BusLeg,
+  buildItineraries,
+  type Itinerary,
+  type LatLng,
+} from "@/lib/itinerary";
+import hexIndexData from "../../hex_index.json";
+import routesData from "../../routes.json";
+import {
   type BusRoute,
   type BusStopRecord,
-} from "../../../src/lib/busRouteSearch";
-import routesData from "../../../routes.json";
-import stopsData from "../../../stops.json";
-import hexIndexData from "../../../hex_index.json";
+  searchMangaluruBuses,
+  setBusData,
+} from "@/lib/busRouteSearch";
+import stopsData from "../../stops.json";
+import MangaluruHexMap from "./MangaluruHexMap";
 
 setBusData({
   routes: routesData as BusRoute[],
@@ -32,7 +65,7 @@ interface Spot {
 
 interface Suggestion {
   key: string;
-  icon: string;
+  icon: LucideIcon;
   label: string;
   sub: string;
   coords?: LatLng;
@@ -42,14 +75,20 @@ interface Suggestion {
 const MY_LOCATION = "Your location";
 
 function parseCoords(text: string): LatLng | null {
-  const m = text.trim().match(/^(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)$/);
+  const m = text
+    .trim()
+    .match(/^(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)$/);
   return m ? [Number(m[1]), Number(m[2])] : null;
 }
 
-const fmtDist = (m: number) => (m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${m} m`);
+const fmtDist = (m: number) =>
+  m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${m} m`;
 
 function stopMatches(text: string, limit = 4): Suggestion[] {
-  const q = text.trim().toLowerCase().replace(/,?\s*mangal(?:uru|ore).*$/i, "");
+  const q = text
+    .trim()
+    .toLowerCase()
+    .replace(/,?\s*mangal(?:uru|ore).*$/i, "");
   if (q.length < 2) return [];
   return Object.keys(stopDb)
     .filter((n) => n.toLowerCase().includes(q) && stopDb[n].lat != null)
@@ -61,7 +100,7 @@ function stopMatches(text: string, limit = 4): Suggestion[] {
     .slice(0, limit)
     .map((n) => ({
       key: `s-${n}`,
-      icon: "🚏",
+      icon: Bus,
       label: n,
       sub: "Bus stop",
       coords: [stopDb[n].lat as number, stopDb[n].lng as number] as LatLng,
@@ -69,7 +108,10 @@ function stopMatches(text: string, limit = 4): Suggestion[] {
 }
 
 /** Turn whatever the user typed into coordinates: "lat,lng", a bus stop, or a place found by the geocoder. */
-async function resolveText(text: string, committed: Spot | null): Promise<Spot | null> {
+async function resolveText(
+  text: string,
+  committed: Spot | null,
+): Promise<Spot | null> {
   if (committed && committed.label === text) return committed;
   const raw = parseCoords(text);
   if (raw) return { label: text, coords: raw };
@@ -87,6 +129,9 @@ async function resolveText(text: string, committed: Spot | null): Promise<Spot |
 /* ------------------------------------------------------------------ */
 
 function PlaceInput(props: {
+  id: string;
+  label: string;
+  hint: string;
   value: string;
   onChange: (v: string) => void;
   committedLabel?: string;
@@ -95,7 +140,18 @@ function PlaceInput(props: {
   onEnter: () => void;
   extra?: Suggestion[];
 }) {
-  const { value, onChange, committedLabel, placeholder, onPick, onEnter, extra = [] } = props;
+  const {
+    id,
+    label,
+    hint,
+    value,
+    onChange,
+    committedLabel,
+    placeholder,
+    onPick,
+    onEnter,
+    extra = [],
+  } = props;
   const [places, setPlaces] = useState<Place[]>([]);
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
@@ -130,7 +186,7 @@ function PlaceInput(props: {
       ...stopMatches(value),
       ...places.map((p, i) => ({
         key: `p-${i}-${p.sub}`,
-        icon: "📍",
+        icon: MapPin,
         label: p.label,
         sub: p.sub,
         coords: p.coords,
@@ -146,66 +202,99 @@ function PlaceInput(props: {
   }
 
   return (
-    <div
-      className="relative flex-1"
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
-      }}
-    >
-      <input
-        value={value}
-        onChange={(e) => {
-          onChange(e.target.value);
-          setOpen(true);
-          setActive(0);
+    <div className="min-w-0 flex-1">
+      <Label htmlFor={id} className="mb-1 block text-app-fg">
+        {label}
+      </Label>
+      <fieldset
+        className="relative"
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+            setOpen(false);
         }}
-        onFocus={(e) => {
-          setOpen(true);
-          e.currentTarget.select();
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "Escape") return setOpen(false);
-          if (e.key === "Enter") {
-            e.preventDefault();
-            if (open && items[active] && value !== committedLabel) choose(items[active]);
-            else onEnter();
-            return;
-          }
-          if (!open || items.length === 0) return;
-          if (e.key === "ArrowDown") {
-            e.preventDefault();
-            setActive((i) => (i + 1) % items.length);
-          } else if (e.key === "ArrowUp") {
-            e.preventDefault();
-            setActive((i) => (i - 1 + items.length) % items.length);
-          }
-        }}
-        placeholder={placeholder}
-        autoComplete="off"
-        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-      />
-      {open && (items.length > 0 || loading) && (
-        <ul className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-lg border border-slate-200 bg-white shadow-lg">
-          {items.map((s, i) => (
-            <li key={s.key}>
-              <button
-                type="button"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => choose(s)}
-                onMouseEnter={() => setActive(i)}
-                className={`flex w-full gap-2 px-3 py-2 text-left text-sm ${i === active ? "bg-blue-50" : ""}`}
-              >
-                <span>{s.icon}</span>
-                <span className="min-w-0">
-                  <span className="block truncate font-medium text-slate-900">{s.label}</span>
-                  <span className="block truncate text-xs text-slate-500">{s.sub}</span>
-                </span>
-              </button>
-            </li>
-          ))}
-          {loading && <li className="px-3 py-2 text-xs text-slate-500">Searching places...</li>}
-        </ul>
-      )}
+      >
+        <Search
+          className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-ink"
+          aria-hidden="true"
+        />
+        <Input
+          id={id}
+          value={value}
+          onChange={(e) => {
+            onChange(e.target.value);
+            setOpen(true);
+            setActive(0);
+          }}
+          onFocus={(e) => {
+            setOpen(true);
+            e.currentTarget.select();
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") return setOpen(false);
+            if (e.key === "Enter") {
+              e.preventDefault();
+              if (open && items[active] && value !== committedLabel)
+                choose(items[active]);
+              else onEnter();
+              return;
+            }
+            if (!open || items.length === 0) return;
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              setActive((i) => (i + 1) % items.length);
+            } else if (e.key === "ArrowUp") {
+              e.preventDefault();
+              setActive((i) => (i - 1 + items.length) % items.length);
+            }
+          }}
+          placeholder={placeholder}
+          autoComplete="off"
+          aria-describedby={`${id}-hint`}
+          className="min-h-11 w-full rounded-lg border border-line bg-surface pl-10 pr-3 text-base text-app-fg placeholder:text-muted-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+        />
+        {open && (items.length > 0 || loading) && (
+          <ul className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-lg border border-line bg-surface shadow-lg">
+            {items.map((s, i) => {
+              const Icon = s.icon;
+              return (
+                <li key={s.key}>
+                  <button
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => choose(s)}
+                    onMouseEnter={() => setActive(i)}
+                    className={`flex min-h-11 w-full cursor-pointer items-center gap-3 px-3 py-2 text-left text-base transition-colors ${i === active
+                        ? "bg-muted-surface text-app-fg"
+                        : "text-app-fg hover:bg-muted-surface"
+                      }`}
+                  >
+                    <Icon
+                      className="h-5 w-5 shrink-0 text-brand"
+                      aria-hidden="true"
+                    />
+                    <span className="min-w-0">
+                      <span className="block truncate font-medium">
+                        {s.label}
+                      </span>
+                      <span className="block truncate text-xs text-muted-ink">
+                        {s.sub}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+            {loading && (
+              <li className="px-3 py-2 text-xs text-muted-ink">
+                Searching places<span aria-hidden="true">…</span>
+              </li>
+            )}
+          </ul>
+        )}
+      </fieldset>
+      <p id={`${id}-hint`} className="mt-1 text-xs text-muted-ink">
+        {hint}
+      </p>
     </div>
   );
 }
@@ -232,12 +321,23 @@ function BusBadge({ number, color }: { number: string; color: string }) {
 
 function Summary({ it }: { it: Itinerary }) {
   return (
-    <div className="flex flex-wrap items-center gap-1.5 text-sm text-slate-600">
+    <div className="flex flex-wrap items-center gap-1.5 text-sm text-muted-ink">
       {it.legs.map((leg, i) => (
-        <span key={i} className="flex items-center gap-1.5">
-          {i > 0 && <span className="text-slate-300">›</span>}
+        <span
+          key={`${leg.kind}-${leg.kind === "bus" ? `${leg.bus}-${leg.board}-${leg.alight}` : `${leg.fromLabel}-${leg.toLabel}`}`}
+          className="flex items-center gap-1.5"
+        >
+          {i > 0 && (
+            <ChevronRight
+              className="h-4 w-4 text-muted-ink"
+              aria-hidden="true"
+            />
+          )}
           {leg.kind === "walk" ? (
-            <span>🚶 {leg.mins}m</span>
+            <span className="inline-flex items-center gap-1">
+              <Footprints className="h-4 w-4" aria-hidden="true" />
+              {leg.mins} min walk
+            </span>
           ) : (
             <BusBadge number={leg.bus} color={busColor(it, leg)} />
           )}
@@ -249,19 +349,28 @@ function Summary({ it }: { it: Itinerary }) {
 
 function Steps({ it }: { it: Itinerary }) {
   return (
-    <ol className="mt-4 space-y-0 border-t border-slate-200 pt-4">
+    <ol className="mt-4 space-y-0 border-t border-line pt-4">
       {it.legs.map((leg, i) => {
         if (leg.kind === "walk") {
           const first = i === 0;
           return (
-            <li key={i} className="flex gap-3 pb-4">
-              <span className="w-6 text-center text-lg">🚶</span>
-              <div className="text-sm">
-                <p className="font-medium text-slate-900">
-                  Walk to {leg.toLabel === "Destination" ? "your destination" : `${leg.toLabel} bus stop`}
+            <li
+              key={`walk-${leg.fromLabel}-${leg.toLabel}`}
+              className="flex gap-3 pb-4"
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted-surface text-brand">
+                <Footprints className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 text-sm">
+                <p className="font-medium text-app-fg">
+                  Walk to{" "}
+                  {leg.toLabel === "Destination"
+                    ? "your destination"
+                    : `${leg.toLabel} bus stop`}
                 </p>
-                <p className="text-slate-500">
-                  {fmtDist(leg.meters)} · about {leg.mins} min{!first && ` from ${leg.fromLabel}`}
+                <p className="text-muted-ink">
+                  {fmtDist(leg.meters)} · about {leg.mins} min
+                  {!first && ` from ${leg.fromLabel}`}
                 </p>
               </div>
             </li>
@@ -270,39 +379,57 @@ function Steps({ it }: { it: Itinerary }) {
         const color = busColor(it, leg);
         const between = leg.stops.slice(1, -1);
         return (
-          <li key={i} className="flex gap-3 pb-4">
-            <span className="flex w-6 justify-center">
-              <span className="mt-1 w-1.5 rounded-full" style={{ background: color }} />
+          <li
+            key={`bus-${leg.bus}-${leg.board}-${leg.alight}`}
+            className="flex gap-3 pb-4"
+          >
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted-surface text-brand">
+              <Bus className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1 text-sm">
-              <p className="text-slate-500">Wait at the stop</p>
-              <p className="mt-1 font-medium text-slate-900">
-                <BusBadge number={leg.bus} color={color} /> <span className="ml-1">from {leg.board}</span>
+              <p className="text-muted-ink">Wait at the stop</p>
+              <p className="mt-1 font-medium text-app-fg">
+                <BusBadge number={leg.bus} color={color} />{" "}
+                <span className="ml-1">from {leg.board}</span>
               </p>
-              <p className="text-slate-500">
+              <p className="text-muted-ink">
                 {leg.stops.length - 1} stops · about {leg.mins} min
               </p>
               {between.length > 0 && (
                 <details className="mt-1">
-                  <summary className="cursor-pointer text-blue-700">
+                  <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1 font-medium text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                    <ChevronDown className="h-4 w-4" aria-hidden="true" />
                     Show {between.length} stops on the way
                   </summary>
-                  <ul className="mt-1 space-y-0.5 border-l-2 pl-3 text-slate-600" style={{ borderColor: color }}>
+                  <ul
+                    className="mt-1 space-y-0.5 border-l-2 pl-3 text-muted-ink"
+                    style={{ borderColor: color }}
+                  >
                     {between.map((s) => (
                       <li key={s}>{s}</li>
                     ))}
                   </ul>
                 </details>
               )}
-              <p className="mt-1 font-medium text-slate-900">
+              <p className="mt-1 font-medium text-app-fg">
                 Get off at {leg.alight}
                 {i < it.legs.length - 2 && (
-                  <span className="font-normal text-slate-500"> — change buses here</span>
+                  <span className="font-normal text-muted-ink">
+                    {" "}
+                    — change buses here
+                  </span>
                 )}
               </p>
               {leg.dropped.length > 0 && (
-                <p className="mt-1 rounded bg-amber-50 px-2 py-1 text-xs text-amber-800">
-                  Not drawn on the map (location data looks wrong): {leg.dropped.join(", ")}
+                <p className="mt-1 flex gap-2 rounded-lg bg-amber-50 px-2 py-2 text-xs text-amber-900">
+                  <AlertCircle
+                    className="h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    Not drawn on the map (location data looks wrong):{" "}
+                    {leg.dropped.join(", ")}
+                  </span>
                 </p>
               )}
             </div>
@@ -326,6 +453,11 @@ export default function BusFinder() {
   const [geoStatus, setGeoStatus] = useState("Locating you...");
   const [itineraries, setItineraries] = useState<Itinerary[] | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [routeFilter, setRouteFilter] = useState<"all" | "direct" | "transfer">(
+    "all",
+  );
+  const [darkMode, setDarkMode] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -353,6 +485,23 @@ export default function BusFinder() {
     requestLocation();
   }, [requestLocation]);
 
+  useEffect(() => {
+    const stored = window.localStorage.getItem("mangaluru-bus-theme");
+    const prefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)",
+    ).matches;
+    const useDark = stored ? stored === "dark" : prefersDark;
+    setDarkMode(useDark);
+    document.documentElement.classList.toggle("dark", useDark);
+  }, []);
+
+  function toggleTheme() {
+    const next = !darkMode;
+    setDarkMode(next);
+    document.documentElement.classList.toggle("dark", next);
+    window.localStorage.setItem("mangaluru-bus-theme", next ? "dark" : "light");
+  }
+
   async function runSearch(from: Spot, to: Spot) {
     setError(null);
     setItineraries(null);
@@ -369,9 +518,17 @@ export default function BusFinder() {
         setError(search.message ?? "No buses found for this trip.");
         return;
       }
-      const list = buildItineraries(stopDb, from.coords, from.label, to.coords, search.direct, search.indirect);
+      const list = buildItineraries(
+        stopDb,
+        from.coords,
+        from.label,
+        to.coords,
+        search.direct,
+        search.indirect,
+      );
       setItineraries(list);
       setSelectedId(list[0]?.id ?? null);
+      setSheetOpen(true); // reveal routes on mobile, while leaving the map a tap away
     } catch (err) {
       setError(err instanceof Error ? err.message : "Search failed.");
     } finally {
@@ -382,16 +539,24 @@ export default function BusFinder() {
   /** Resolve both boxes (typing Enter / pressing the button) and search. */
   async function handleSearch(override?: { from?: Spot; to?: Spot }) {
     setError(null);
-    if (!originText.trim() && !override?.from) return setError("Enter where you are starting from.");
-    if (!destText.trim() && !override?.to) return setError("Enter where you want to go, or tap the map.");
+    if (!originText.trim() && !override?.from)
+      return setError("Enter where you are starting from.");
+    if (!destText.trim() && !override?.to)
+      return setError("Enter where you want to go, or tap the map.");
 
     setLoading(true);
     const from = override?.from ?? (await resolveText(originText, origin));
     const to = override?.to ?? (await resolveText(destText, dest));
     setLoading(false);
 
-    if (!from) return setError(`We couldn't find "${originText}" in Mangaluru. Try a nearby landmark.`);
-    if (!to) return setError(`We couldn't find "${destText}" in Mangaluru. Try a nearby landmark, or tap the map.`);
+    if (!from)
+      return setError(
+        `We couldn't find "${originText}" in Mangaluru. Try a nearby landmark.`,
+      );
+    if (!to)
+      return setError(
+        `We couldn't find "${destText}" in Mangaluru. Try a nearby landmark, or tap the map.`,
+      );
 
     setOrigin(from);
     setOriginText(from.label);
@@ -409,119 +574,375 @@ export default function BusFinder() {
   const pickDest = (s: Spot) => {
     setDest(s);
     setDestText(s.label);
-    if (origin || originText.trim()) void handleSearch({ to: s, from: origin ?? undefined });
+    if (origin || originText.trim())
+      void handleSearch({ to: s, from: origin ?? undefined });
   };
 
   const useMyLocation: Suggestion[] = [
     {
       key: "gps",
-      icon: "🎯",
+      icon: LocateFixed,
       label: "Use my current location",
       sub: gps ? "From your browser" : geoStatus || "Allow location access",
-      onPick: () => (gps ? pickOrigin({ label: MY_LOCATION, coords: gps }) : requestLocation()),
+      onPick: () =>
+        gps
+          ? pickOrigin({ label: MY_LOCATION, coords: gps })
+          : requestLocation(),
     },
   ];
 
+  const filteredItineraries = useMemo(() => {
+    if (!itineraries) return null;
+    if (routeFilter === "direct")
+      return itineraries.filter((item) => item.transfers === 0);
+    if (routeFilter === "transfer")
+      return itineraries.filter((item) => item.transfers > 0);
+    return itineraries;
+  }, [itineraries, routeFilter]);
+
+  useEffect(() => {
+    if (
+      filteredItineraries?.length &&
+      !filteredItineraries.some((item) => item.id === selectedId)
+    ) {
+      setSelectedId(filteredItineraries[0].id);
+    }
+  }, [filteredItineraries, selectedId]);
+
   const selected = itineraries?.find((i) => i.id === selectedId) ?? null;
+  const mapSummary = selected
+    ? `Map showing ${selected.transfers === 0 ? "a direct" : `a ${selected.transfers}-transfer`} route from ${origin?.label ?? "your location"} to ${dest?.label ?? "your destination"}. ${selected.legs
+      .map((leg) =>
+        leg.kind === "walk"
+          ? `Walk to ${leg.toLabel}.`
+          : `Board bus ${leg.bus} at ${leg.board} and get off at ${leg.alight}.`,
+      )
+      .join(" ")}`
+    : "Map of Mangaluru. Search for a trip to see the route drawn here.";
 
   return (
-    <main className="flex h-screen flex-col bg-white md:flex-row">
-      <aside className="z-10 flex max-h-[55vh] w-full flex-col overflow-hidden border-slate-200 shadow-lg md:max-h-none md:w-[400px] md:border-r">
-        <div className="space-y-3 border-b border-slate-200 p-4">
-          <h1 className="text-lg font-semibold text-slate-900">Mangaluru buses</h1>
+    <main className="relative flex h-dvh flex-col overflow-hidden bg-app-bg font-ui text-app-fg md:flex-row">
+      {/* LEFT: search */}
+      <aside
+        aria-label="Trip search"
+        className="z-20 shrink-0 overflow-y-auto border-b border-line bg-surface md:order-1 md:h-dvh md:w-[320px] md:border-b-0 md:border-r"
+      >
+        <div className="space-y-4 p-4 md:p-5">
+          <header className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-ink">
+                Mangaluru city buses
+              </p>
+              <h1 className="mt-1 font-display text-2xl font-bold text-app-fg">
+                Where to?
+              </h1>
+              <p className="mt-1 text-sm text-muted-ink">
+                Enter a start and a destination to see which bus to take.
+              </p>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={toggleTheme}
+              aria-label={
+                darkMode ? "Switch to light mode" : "Switch to dark mode"
+              }
+              aria-pressed={darkMode}
+              className="min-h-11 min-w-11 shrink-0 focus-visible:ring-focus"
+            >
+              {darkMode ? (
+                <Sun className="h-5 w-5" />
+              ) : (
+                <Moon className="h-5 w-5" />
+              )}
+            </Button>
+          </header>
 
-          <div className="flex items-center gap-3">
-            <span className="h-3 w-3 shrink-0 rounded-full border-[3px] border-blue-600" />
-            <PlaceInput
-              value={originText}
-              onChange={setOriginText}
-              committedLabel={origin?.label}
-              placeholder="From: e.g. Kunjathbail"
-              onPick={pickOrigin}
-              onEnter={() => void handleSearch()}
-              extra={useMyLocation}
-            />
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span className="h-3 w-3 shrink-0 rounded-full bg-red-600" />
-            <PlaceInput
-              value={destText}
-              onChange={setDestText}
-              committedLabel={dest?.label}
-              placeholder="To: e.g. Town Hall Mangalore"
-              onPick={pickDest}
-              onEnter={() => void handleSearch()}
-            />
-          </div>
-          <p className="pl-6 text-xs text-slate-500">Tip: you can also tap the map to drop the destination pin.</p>
-
-          <button
-            type="button"
-            onClick={() => void handleSearch()}
-            disabled={loading}
-            className="w-full rounded-lg bg-blue-600 py-2.5 text-sm font-medium text-white disabled:opacity-50"
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              void handleSearch();
+            }}
+            className="space-y-3"
           >
-            {loading ? "Finding buses..." : "Find buses"}
-          </button>
-          {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-        </div>
+            <div className="flex items-start gap-3">
+              <span
+                className="mt-9 h-3 w-3 shrink-0 rounded-full border-[3px] border-brand"
+                aria-hidden="true"
+              />
+              <PlaceInput
+                id="from-place"
+                label="From"
+                hint="Type a bus stop or place, or use your location."
+                value={originText}
+                onChange={setOriginText}
+                committedLabel={origin?.label}
+                placeholder="e.g. State Bank"
+                onPick={pickOrigin}
+                onEnter={() => void handleSearch()}
+                extra={useMyLocation}
+              />
+            </div>
 
-        <div className="flex-1 space-y-3 overflow-y-auto p-4">
-          {itineraries === null && !error && !loading && (
-            <p className="text-sm text-slate-500">
-              Enter a start and a destination, and we'll show which bus to take, where to board and where to
-              get off.
-            </p>
+            <div className="flex items-start gap-3">
+              <span
+                className="mt-9 h-3 w-3 shrink-0 rounded-full bg-danger"
+                aria-hidden="true"
+              />
+              <PlaceInput
+                id="to-place"
+                label="To"
+                hint="Type a bus stop, a place, or paste latitude,longitude."
+                value={destText}
+                onChange={setDestText}
+                committedLabel={dest?.label}
+                placeholder="e.g. Kavoor"
+                onPick={pickDest}
+                onEnter={() => void handleSearch()}
+              />
+            </div>
+
+            <Button
+              type="submit"
+              disabled={loading}
+              aria-busy={loading}
+              className="min-h-11 w-full bg-accent-cta text-[var(--color-on-accent)] hover:bg-accent-cta/90 focus-visible:ring-focus"
+            >
+              {loading ? (
+                <LoaderCircle
+                  className="h-5 w-5 animate-spin"
+                  aria-hidden="true"
+                />
+              ) : (
+                <Search className="h-5 w-5" aria-hidden="true" />
+              )}
+              {loading ? "Finding buses…" : "Find buses"}
+            </Button>
+          </form>
+
+          {geoStatus && (
+            <output className="text-xs text-muted-ink">{geoStatus}</output>
           )}
-          {itineraries?.length === 0 && (
-            <p className="text-sm text-slate-600">
-              No bus route found between these places. Try dragging the red pin closer to a main road.
-            </p>
+          {error && (
+            <div
+              role="alert"
+              className="flex gap-2 rounded-lg border border-danger/30 bg-danger/5 p-3 text-sm text-danger"
+            >
+              <AlertCircle
+                className="mt-0.5 h-5 w-5 shrink-0"
+                aria-hidden="true"
+              />
+              <span>
+                {error} Try a nearby landmark or drop a pin on the map.
+              </span>
+            </div>
           )}
-          {itineraries?.map((it) => {
-            const open = it.id === selectedId;
-            return (
-              <div
-                key={it.id}
-                className={`rounded-xl border p-3 transition ${
-                  open ? "border-blue-500 bg-blue-50/40" : "border-slate-200 hover:border-slate-300"
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setSelectedId(open ? null : it.id)}
-                  className="block w-full text-left"
-                  aria-expanded={open}
-                >
-                  <div className="mb-2 flex items-baseline justify-between">
-                    <span className="text-lg font-semibold text-slate-900">~{it.totalMins} min</span>
-                    <span className="text-xs text-slate-500">
-                      {it.transfers === 0 ? "Direct" : `${it.transfers} change`}
-                    </span>
-                  </div>
-                  <Summary it={it} />
-                </button>
-                {open && <Steps it={it} />}
-              </div>
-            );
-          })}
-          {itineraries && itineraries.length > 0 && (
-            <p className="text-xs text-slate-400">
-              Times are estimates (walking 80 m/min, about 2.5 min per stop, plus waiting).
-            </p>
-          )}
+          <p className="text-xs text-muted-ink">
+            Tip: you can also tap the map to drop the destination pin.
+          </p>
         </div>
       </aside>
 
-      <div className="min-h-[45vh] flex-1">
+      {/* CENTER: map */}
+      <section
+        aria-label="Route map of Mangaluru"
+        className="relative min-h-0 flex-1 md:order-2"
+      >
+        <p className="sr-only">{mapSummary}</p>
         <MangaluruHexMap
           userCoords={origin?.coords ?? null}
           targetCoords={dest?.coords ?? null}
           legs={selected?.legs ?? []}
-          onPickDestination={(coords) => pickDest({ label: "Dropped pin", coords })}
+          onPickDestination={(coords) =>
+            pickDest({ label: "Dropped pin", coords })
+          }
         />
-      </div>
+      </section>
+
+      {/* RIGHT: results (bottom sheet on mobile) */}
+      <aside
+        id="trip-panel"
+        aria-label="Bus routes"
+        style={
+          {
+            "--sheet-offset": sheetOpen ? "0px" : "calc(100% - 4.5rem)",
+          } as CSSProperties
+        }
+        className="fixed inset-x-0 bottom-0 z-30 flex max-h-[78dvh] translate-y-[var(--sheet-offset)] flex-col rounded-t-2xl border-t border-line bg-surface shadow-2xl transition-transform duration-200 ease-out md:static md:z-auto md:order-3 md:h-dvh md:max-h-none md:w-[360px] md:translate-y-0 md:rounded-none md:border-l md:border-t-0 md:shadow-none"
+      >
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={() => setSheetOpen((open) => !open)}
+          aria-expanded={sheetOpen}
+          aria-controls="trip-panel-content"
+          className="flex min-h-[4.5rem] w-full flex-col items-center justify-center gap-1 rounded-t-2xl px-4 py-2 focus-visible:ring-focus md:hidden"
+        >
+          <span
+            className="h-1.5 w-10 rounded-full bg-line"
+            aria-hidden="true"
+          />
+          <span className="flex items-center gap-2 text-sm font-semibold text-app-fg">
+            <ChevronDown
+              className={`h-4 w-4 text-muted-ink transition-transform ${sheetOpen ? "" : "rotate-180"}`}
+              aria-hidden="true"
+            />
+            Routes{itineraries?.length ? ` · ${itineraries.length}` : ""}
+          </span>
+          <span className="sr-only">
+            {sheetOpen ? "Collapse routes panel" : "Expand routes panel"}
+          </span>
+        </Button>
+
+        <div
+          id="trip-panel-content"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+        >
+          <section
+            aria-labelledby="routes-heading"
+            className="space-y-3 p-4 md:p-5"
+          >
+            <div className="mb-1 flex items-center justify-between gap-3">
+              <h2
+                id="routes-heading"
+                className="font-display text-lg font-bold"
+              >
+                Routes
+              </h2>
+              <p aria-live="polite" className="text-xs text-muted-ink">
+                {loading
+                  ? "Searching…"
+                  : filteredItineraries
+                    ? `${filteredItineraries.length} option${filteredItineraries.length === 1 ? "" : "s"}`
+                    : ""}
+              </p>
+            </div>
+
+            <fieldset
+              className="flex flex-wrap items-center gap-2"
+              aria-label="Filter routes"
+            >
+              <ListFilter
+                className="h-4 w-4 text-muted-ink"
+                aria-hidden="true"
+              />
+              {(
+                [
+                  ["all", "All"],
+                  ["direct", "Direct"],
+                  ["transfer", "1 change"],
+                ] as const
+              ).map(([value, label]) => (
+                <Button
+                  key={value}
+                  type="button"
+                  size="sm"
+                  variant={routeFilter === value ? "default" : "outline"}
+                  onClick={() => setRouteFilter(value)}
+                  aria-pressed={routeFilter === value}
+                  className="min-h-11 rounded-full px-3 focus-visible:ring-focus"
+                >
+                  {label}
+                </Button>
+              ))}
+            </fieldset>
+
+            {loading && (
+              <div className="space-y-3" aria-busy="true">
+                {[0, 1, 2].map((i) => (
+                  <div
+                    key={i}
+                    className="h-24 animate-pulse rounded-xl bg-muted-surface"
+                  />
+                ))}
+              </div>
+            )}
+
+            {itineraries === null && !error && !loading && (
+              <Card className="border-line bg-muted-surface p-4 text-sm text-muted-ink">
+                Enter a start and a destination on the left to see your options.
+              </Card>
+            )}
+
+            {filteredItineraries?.length === 0 && (
+              <Card className="border-line bg-muted-surface p-4 text-sm text-app-fg">
+                <p className="font-medium">
+                  {itineraries?.length
+                    ? "No routes match this filter."
+                    : "No bus route found between these places."}
+                </p>
+                <p className="mt-1 text-muted-ink">
+                  {itineraries?.length
+                    ? "Choose another filter above."
+                    : "Try dragging the red pin closer to a main road or choosing a nearby stop."}
+                </p>
+              </Card>
+            )}
+
+            <div className="space-y-3">
+              {filteredItineraries?.map((it) => {
+                const open = it.id === selectedId;
+                return (
+                  <Card
+                    key={it.id}
+                    className={`gap-0 border p-3 transition-colors ${open
+                        ? "border-brand bg-muted-surface"
+                        : "border-line bg-surface hover:border-brand"
+                      }`}
+                  >
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      onClick={() => setSelectedId(open ? null : it.id)}
+                      className="h-auto min-h-11 w-full justify-start whitespace-normal p-2 text-left focus-visible:ring-focus"
+                      aria-expanded={open}
+                      aria-controls={`steps-${it.id}`}
+                    >
+                      <span className="w-full">
+                        <span className="mb-2 flex items-baseline justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 font-display text-xl font-bold text-app-fg">
+                            <Clock3
+                              className="h-4 w-4 text-muted-ink"
+                              aria-hidden="true"
+                            />
+                            ~{it.totalMins} min
+                          </span>
+                          <Badge
+                            variant="secondary"
+                            className="shrink-0 gap-1 rounded-full"
+                          >
+                            <ArrowRight
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
+                            {it.transfers === 0
+                              ? "Direct"
+                              : `${it.transfers} change`}
+                          </Badge>
+                        </span>
+                        <Summary it={it} />
+                      </span>
+                    </Button>
+                    {open && (
+                      <div id={`steps-${it.id}`}>
+                        <Steps it={it} />
+                      </div>
+                    )}
+                  </Card>
+                );
+              })}
+            </div>
+
+            {itineraries && itineraries.length > 0 && (
+              <p className="mt-4 text-xs text-muted-ink">
+                Times are estimates: walking 80 m/min, about 2.5 min per stop,
+                plus waiting.
+              </p>
+            )}
+          </section>
+        </div>
+      </aside>
     </main>
   );
 }

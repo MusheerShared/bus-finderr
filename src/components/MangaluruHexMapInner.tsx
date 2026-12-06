@@ -17,9 +17,8 @@ import {
   useMap,
   useMapEvents,
 } from "react-leaflet";
-import type { Leg, LatLng } from "@/lib/itinerary";
-
-export const BUS_COLORS = ["#1a73e8", "#e8710a", "#188038", "#a142f4"];
+import { BUS_COLORS } from "@/lib/bus-colors";
+import type { LatLng, Leg } from "@/lib/itinerary";
 
 export interface MangaluruHexMapProps {
   userCoords?: LatLng | null;
@@ -77,7 +76,9 @@ async function snapToRoad(points: LatLng[]): Promise<LatLng[]> {
       `https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`,
     );
     const json = await res.json();
-    const line = json.routes?.[0]?.geometry?.coordinates as [number, number][] | undefined;
+    const line = json.routes?.[0]?.geometry?.coordinates as
+      | [number, number][]
+      | undefined;
     if (!line?.length) throw new Error("no route");
     const path = line.map(([ln, la]) => [la, ln] as LatLng);
     cache.set(key, path);
@@ -91,10 +92,24 @@ async function snapToRoad(points: LatLng[]): Promise<LatLng[]> {
 
 // Rough fallback outline, used if the official boundary can't be fetched.
 const FALLBACK_CITY: LatLng[] = [
-  [12.985, 74.815], [12.985, 74.87], [12.965, 74.905], [12.93, 74.915], [12.88, 74.92],
-  [12.83, 74.9], [12.8, 74.86], [12.83, 74.83], [12.87, 74.82], [12.92, 74.8], [12.96, 74.795],
+  [12.985, 74.815],
+  [12.985, 74.87],
+  [12.965, 74.905],
+  [12.93, 74.915],
+  [12.88, 74.92],
+  [12.83, 74.9],
+  [12.8, 74.86],
+  [12.83, 74.83],
+  [12.87, 74.82],
+  [12.92, 74.8],
+  [12.96, 74.795],
 ];
-const WORLD: LatLng[] = [[-85, -180], [-85, 180], [85, 180], [85, -180]];
+const WORLD: LatLng[] = [
+  [-85, -180],
+  [-85, 180],
+  [85, 180],
+  [85, -180],
+];
 
 let boundaryPromise: Promise<LatLng[][]> | null = null;
 
@@ -109,11 +124,19 @@ function loadCityBoundary(): Promise<LatLng[][]> {
       for (const r of rows) {
         const g = r.geojson;
         if (!g || (g.type !== "Polygon" && g.type !== "MultiPolygon")) continue;
-        const outers: [number, number][][] = g.type === "Polygon" ? [g.coordinates[0]] : g.coordinates.map((poly: any) => poly[0]);
-        const rings = outers.map((ring) => ring.map(([ln, la]) => [la, ln] as LatLng));
+        const outers: [number, number][][] =
+          g.type === "Polygon"
+            ? [g.coordinates[0]]
+            : g.coordinates.map((poly: any) => poly[0]);
+        const rings = outers.map((ring) =>
+          ring.map(([ln, la]) => [la, ln] as LatLng),
+        );
         const lats = rings.flat().map((p) => p[0]);
         const lngs = rings.flat().map((p) => p[1]);
-        const span = Math.max(Math.max(...lats) - Math.min(...lats), Math.max(...lngs) - Math.min(...lngs));
+        const span = Math.max(
+          Math.max(...lats) - Math.min(...lats),
+          Math.max(...lngs) - Math.min(...lngs),
+        );
         if (span < 0.35) return rings; // city-sized, not a whole district
       }
     } catch {
@@ -139,12 +162,23 @@ function CityHighlight() {
       {/* Dim everything outside the city: a world-sized shape with the city cut out. */}
       <Polygon
         positions={[WORLD, ...rings]}
-        pathOptions={{ stroke: false, fillColor: "#0f172a", fillOpacity: 0.28, interactive: false }}
+        pathOptions={{
+          stroke: false,
+          fillColor: "#0f172a",
+          fillOpacity: 0.28,
+          interactive: false,
+        }}
       />
       {/* City outline */}
       <Polygon
         positions={rings}
-        pathOptions={{ color: "#1a73e8", weight: 3, fillColor: "#1a73e8", fillOpacity: 0.05, interactive: false }}
+        pathOptions={{
+          color: "#1a73e8",
+          weight: 3,
+          fillColor: "#1a73e8",
+          fillOpacity: 0.05,
+          interactive: false,
+        }}
       />
     </>
   );
@@ -155,8 +189,19 @@ function CityHighlight() {
 function FitToRoute({ points }: { points: LatLng[] }) {
   const map = useMap();
   useEffect(() => {
-    if (points.length > 1) map.fitBounds(points, { padding: [60, 60], maxZoom: 16 });
-    else if (points.length === 1) map.flyTo(points[0], 15, { duration: 1 });
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (points.length > 1) {
+      map.fitBounds(points, {
+        padding: [60, 60],
+        maxZoom: 16,
+        animate: !reduceMotion,
+      });
+    } else if (points.length === 1) {
+      if (reduceMotion) map.setView(points[0], 15, { animate: false });
+      else map.flyTo(points[0], 15, { duration: 1 });
+    }
   }, [points, map]);
   return null;
 }
@@ -182,10 +227,16 @@ export default function MangaluruHexMapInner({
 
   useEffect(() => {
     let cancelled = false;
-    setPaths(legs.map((l) => (l.kind === "walk" ? [l.from, l.to] : l.points.map((x) => x.p))));
+    setPaths(
+      legs.map((l) =>
+        l.kind === "walk" ? [l.from, l.to] : l.points.map((x) => x.p),
+      ),
+    );
     Promise.all(
       legs.map((l) =>
-        l.kind === "walk" ? snapToRoad([l.from, l.to]) : snapToRoad(l.points.map((x) => x.p)),
+        l.kind === "walk"
+          ? snapToRoad([l.from, l.to])
+          : snapToRoad(l.points.map((x) => x.p)),
       ),
     ).then((snapped) => {
       if (!cancelled) setPaths(snapped);
@@ -208,7 +259,11 @@ export default function MangaluruHexMapInner({
   let busIndex = -1;
 
   return (
-    <MapContainer center={[12.885, 74.855]} zoom={12} className="h-full w-full z-0">
+    <MapContainer
+      center={[12.885, 74.855]}
+      zoom={12}
+      className="h-full w-full z-0"
+    >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -224,9 +279,14 @@ export default function MangaluruHexMapInner({
         if (leg.kind === "walk") {
           return (
             <Polyline
-              key={`w${i}`}
+              key={`walk-${leg.fromLabel}-${leg.toLabel}`}
               positions={path}
-              pathOptions={{ color: "#5f6368", weight: 5, dashArray: "1 9", lineCap: "round" }}
+              pathOptions={{
+                color: "#5f6368",
+                weight: 5,
+                dashArray: "1 9",
+                lineCap: "round",
+              }}
             />
           );
         }
@@ -236,8 +296,11 @@ export default function MangaluruHexMapInner({
         const start = leg.points[0];
         const end = leg.points[leg.points.length - 1];
         return (
-          <div key={`b${i}`}>
-            <Polyline positions={path} pathOptions={{ color: "#fff", weight: 9, opacity: 0.9 }} />
+          <div key={`bus-${leg.bus}-${leg.board}-${leg.alight}`}>
+            <Polyline
+              positions={path}
+              pathOptions={{ color: "#fff", weight: 9, opacity: 0.9 }}
+            />
             <Polyline positions={path} pathOptions={{ color, weight: 6 }} />
 
             {leg.points.slice(1, -1).map((s) => (
@@ -245,7 +308,12 @@ export default function MangaluruHexMapInner({
                 key={s.name}
                 center={s.p}
                 radius={4}
-                pathOptions={{ color, weight: 2, fillColor: "#fff", fillOpacity: 1 }}
+                pathOptions={{
+                  color,
+                  weight: 2,
+                  fillColor: "#fff",
+                  fillOpacity: 1,
+                }}
               >
                 <Tooltip>{s.name}</Tooltip>
               </CircleMarker>

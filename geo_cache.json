@@ -1,0 +1,833 @@
+{
+  "State Bank": {
+    "lat": 12.8626976,
+    "lng": 74.8365413,
+    "source": "nominatim"
+  },
+  "Car Street": {
+    "lat": 12.8702004,
+    "lng": 74.8366794,
+    "source": "nominatim"
+  },
+  "Mannagudda": {
+    "lat": 12.8819149,
+    "lng": 74.8353565,
+    "source": "nominatim"
+  },
+  "Ladyhill": {
+    "lat": 12.8883693,
+    "lng": 74.8373673,
+    "source": "nominatim"
+  },
+  "Chilimbi": {
+    "lat": 12.8935984,
+    "lng": 74.837515,
+    "source": "nominatim"
+  },
+  "Urva Stores": {
+    "lat": 12.8982735,
+    "lng": 74.8355201,
+    "source": "photon"
+  },
+  "Kavoor": {
+    "lat": 12.9180644,
+    "lng": 74.8593498,
+    "source": "nominatim"
+  },
+  "MCF Colony": {
+    "lat": 12.9341439,
+    "lng": 74.8250643,
+    "source": "photon"
+  },
+  "Kunjathbail": {
+    "lat": 12.9404282,
+    "lng": 74.8516548,
+    "source": "nominatim"
+  },
+  "Lalbagh": {
+    "lat": 12.887449784655285,
+    "lng": 74.83511338884091,
+    "source": "google-web"
+  },
+  "Kulur": {
+    "lat": 12.9259692,
+    "lng": 74.8257305,
+    "source": "nominatim"
+  },
+  "Thannir Bavi": {
+    "lat": 12.885232,
+    "lng": 74.8152887,
+    "source": "photon"
+  },
+  "Kodikal": {
+    "lat": 12.9071952,
+    "lng": 74.8306251,
+    "source": "nominatim"
+  },
+  "Ashoknagar": {
+    "lat": 12.8947685,
+    "lng": 74.8243939,
+    "source": "google-web"
+  },
+  "Baikampady": {
+    "lat": 12.9565907,
+    "lng": 74.807561,
+    "source": "nominatim"
+  },
+  "Surathkal": {
+    "lat": 12.9902433,
+    "lng": 74.8053518,
+    "source": "nominatim"
+  },
+  "Mukka": {
+    "lat": 13.0224436,
+    "lng": 74.7899976,
+    "source": "nominatim"
+  },
+  "Sasihitlu": {
+    "lat": 13.0260878,
+    "lng": 74.7879522,
+    "source": "nominatim"
+  },
+  "Baikampady Industrial Estate": {
+    "lat": 12.9492098,
+    "lng": 74.8201304,
+    "source": "photon"
+  },
+  "Jokatte": {
+    "lat": 12.9597088,
+    "lng": 74.8534759,
+    "source": "nominatim"
+  },
+  "Parkodi": {
+    "lat": 12.9701314,
+    "lng": 74.8724642,
+    "source": "google-web"
+  },
+  "Kankanady": {
+    "lat": 12.8646481,
+    "lng": 74.8600033,
+    "source": "nominatim"
+  },
+  "Jyothi": {
+    "lat": 12.8734544,
+    "lng": 74.8485926,
+    "source": "nominatim"
+  },
+  "Kalavar": {
+    "lat": 12.9773631,
+    "lng": 74.8547337,
+    "source": "google-web"
+  },
+  "Bajpe": {
+    "lat": 12.8908317,
+    "lng": 74.8588632,
+    "source": "nominatim"
+  },
+  "Falnir": {
+    "lat": 12.8711403,
+    "lng": 74.849112,
+    "source": "nominatim"
+  },
+  "Bendoorwell": {
+    "lat": 12.8708333,
+    "lng": 74.8572923,
+    "source": "google-web"
+  },
+  "Mallikatte": {
+    "lat": 12.8783034,
+    "lng": 74.8553269,
+    "source": "nominatim"
+  },
+  "Kadri": {
+    "lat": 12.8897288,
+    "lng": 74.8501424,
+    "source": "nominatim"
+  },
+  "Bikkarnakatta": {
+    "lat": 12.8850245,
+    "lng": 74.8669178,
+    "source": "photon"
+  },
+  "Kulshekar": {
+    "lat": 12.8906704,
+    "lng": 74.8887997,
+    "source": "photon"
+  },
+  "Kudupu": {
+    "lat": 12.9043343,
+    "lng": 74.8928918,
+    "source": "nominatim"
+  },
+  "Vamanjoor": {
+    "lat": 12.9169819,
+    "lng": 74.9005045,
+    "source": "nominatim"
+  },
+  "Moodushedde": {
+    "lat": 12.9326206,
+    "lng": 74.8966859,
+    "source": "google-web"
+  },
+  "Mangaladevi": {
+    "lat": 12.8492308,
+    "lng": 74.8452609,
+    "source": "nominatim"
+  },
+  "Bunts Hostel": {
+    "lat": 12.8786515,
+    "lng": 74.8460366,
+    "source": "nominatim"
+  },
+  "Ulaibettu": {
+    "lat": 12.9246383,
+    "lng": 74.9285562,
+    "source": "google-web"
+  },
+  "Kulshekar Chowki": {
+    "lat": 12.913539,
+    "lng": 74.8349589,
+    "source": "photon"
+  },
+  "Nanthur": {
+    "lat": 12.8838579,
+    "lng": 74.8637349,
+    "source": "nominatim"
+  },
+  "Kaikamba": {
+    "lat": 12.9638274,
+    "lng": 74.9329371,
+    "source": "nominatim"
+  },
+  "Neermarga": {
+    "lat": 12.8941047,
+    "lng": 74.9094023,
+    "source": "nominatim"
+  },
+  "Merlapadavu": {
+    "lat": 12.8788274,
+    "lng": 74.9294333,
+    "source": "photon"
+  },
+  "Nandigudda": {
+    "lat": 12.8543566,
+    "lng": 74.8535005,
+    "source": "nominatim"
+  },
+  "Marnamikatta": {
+    "lat": 12.8527191,
+    "lng": 74.8516075,
+    "source": "nominatim"
+  },
+  "Morgan Gate": {
+    "lat": 12.8456383,
+    "lng": 74.8529483,
+    "source": "nominatim"
+  },
+  "Shaktinagar": {
+    "lat": 12.897583,
+    "lng": 74.8770716,
+    "source": "photon"
+  },
+  "Alake": {
+    "lat": 12.8736233,
+    "lng": 74.833866,
+    "source": "nominatim"
+  },
+  "Pandeshwar": {
+    "lat": 12.8561814,
+    "lng": 74.8369258,
+    "source": "nominatim"
+  },
+  "Jeppu": {
+    "lat": 12.8487632,
+    "lng": 74.848938,
+    "source": "nominatim"
+  },
+  "Jeppupatna": {
+    "lat": 12.846441,
+    "lng": 74.8593153,
+    "source": "google-web"
+  },
+  "Ekkur": {
+    "lat": 12.8559486,
+    "lng": 74.8699423,
+    "source": "google-web"
+  },
+  "Mugeru": {
+    "lat": 12.8515135,
+    "lng": 74.8633598,
+    "source": "google-web"
+  },
+  "Bajal": {
+    "lat": 12.8563655,
+    "lng": 74.8769745,
+    "source": "nominatim"
+  },
+  "Bajal Pakkaladka": {
+    "lat": 12.8565595,
+    "lng": 74.8753691,
+    "source": "photon"
+  },
+  "J.M. Road": {
+    "lat": 12.8948663,
+    "lng": 74.8501211,
+    "source": "nominatim"
+  },
+  "Pumpwell": {
+    "lat": 12.8696153,
+    "lng": 74.86606,
+    "source": "nominatim"
+  },
+  "Balmatta": {
+    "lat": 12.8810203,
+    "lng": 74.862052,
+    "source": "nominatim"
+  },
+  "Nagori": {
+    "lat": 12.8699595,
+    "lng": 74.8745171,
+    "source": "nominatim"
+  },
+  "Padil": {
+    "lat": 12.872159,
+    "lng": 74.8867594,
+    "source": "nominatim"
+  },
+  "Kannurbettu": {
+    "lat": 12.8667218,
+    "lng": 74.9067082,
+    "source": "google-maps-web"
+  },
+  "Adyar": {
+    "lat": 12.8686235,
+    "lng": 74.9292875,
+    "source": "nominatim"
+  },
+  "Adyar Launch Jetty": {
+    "lat": 12.872685899999999,
+    "lng": 74.9341875,
+    "source": "google-web"
+  },
+  "Garodi": {
+    "lat": 12.8685187,
+    "lng": 74.87032479999999,
+    "source": "google-web"
+  },
+  "Jalligudde": {
+    "lat": 12.8593922,
+    "lng": 74.8887224,
+    "source": "google-web"
+  },
+  "Gurupura": {
+    "lat": 12.9394614,
+    "lng": 74.8677104,
+    "source": "nominatim"
+  },
+  "Addoor": {
+    "lat": 12.9253924,
+    "lng": 74.9518991,
+    "source": "google-web"
+  },
+  "Polali": {
+    "lat": 12.9449377,
+    "lng": 74.9340823,
+    "source": "nominatim"
+  },
+  "Kolthamajal": {
+    "lat": 12.939,
+    "lng": 74.946,
+    "source": "web: route 12B between Addoor and Polali"
+  },
+  "Kottara": {
+    "lat": 12.9111902,
+    "lng": 74.8357222,
+    "source": "nominatim"
+  },
+  "K.S. Rao Road": {
+    "lat": 12.8706405,
+    "lng": 74.8419027,
+    "source": "nominatim"
+  },
+  "Kuloor": {
+    "lat": 12.8930642,
+    "lng": 74.8357368,
+    "source": "nominatim"
+  },
+  "Kudremukh Housing Colony": {
+    "lat": 12.9803546,
+    "lng": 74.8048329,
+    "source": "photon"
+  },
+  "Hudco Colony": {
+    "lat": 12.8930027,
+    "lng": 74.8524366,
+    "source": "photon"
+  },
+  "Govt. Womens Polytechnic": {
+    "lat": 12.9256908,
+    "lng": 74.8673063,
+    "source": "photon"
+  },
+  "Govt. Quarters": {
+    "lat": 12.8729472,
+    "lng": 74.8473519,
+    "source": "photon"
+  },
+  "Bondel": {
+    "lat": 12.9227451,
+    "lng": 74.8696106,
+    "source": "nominatim"
+  },
+  "Padangady": {
+    "lat": 12.914,
+    "lng": 74.868,
+    "source": "web: Padavinangady/Padangady bus stop area"
+  },
+  "Pacchanady Beggari Colony": {
+    "lat": 12.9232584,
+    "lng": 74.8764933,
+    "source": "google-maps-web"
+  },
+  "Akashavani": {
+    "lat": 12.8893739,
+    "lng": 74.8541643,
+    "source": "google-web"
+  },
+  "KPT": {
+    "lat": 12.8918834,
+    "lng": 74.853987,
+    "source": "nominatim"
+  },
+  "Yeyyadi": {
+    "lat": 12.8979468,
+    "lng": 74.861564,
+    "source": "nominatim"
+  },
+  "Konchadi": {
+    "lat": 12.9080209,
+    "lng": 74.8614407,
+    "source": "photon"
+  },
+  "Attavar": {
+    "lat": 12.860548,
+    "lng": 74.8480626,
+    "source": "nominatim"
+  },
+  "Yemmekere": {
+    "lat": 12.8499951,
+    "lng": 74.8411897,
+    "source": "nominatim"
+  },
+  "Kadri Market": {
+    "lat": 12.8897288,
+    "lng": 74.8501424,
+    "source": "photon"
+  },
+  "Bejai": {
+    "lat": 12.8915786,
+    "lng": 74.8414688,
+    "source": "nominatim"
+  },
+  "KSRTC Bus Stand": {
+    "lat": 12.8846856,
+    "lng": 74.8417756,
+    "source": "nominatim"
+  },
+  "Bharat Mall": {
+    "lat": 12.8864571,
+    "lng": 74.8409906,
+    "source": "photon"
+  },
+  "Krishnapur": {
+    "lat": 12.9956677,
+    "lng": 74.8162109,
+    "source": "photon"
+  },
+  "Katipalla": {
+    "lat": 13.0007856,
+    "lng": 74.8333153,
+    "source": "nominatim"
+  },
+  "Chelairpadavu": {
+    "lat": 13.032259999999999,
+    "lng": 74.79875109999999,
+    "source": "google-web"
+  },
+  "Mission Street": {
+    "lat": 12.8958004,
+    "lng": 74.8735025,
+    "source": "photon"
+  },
+  "Azizzudin Road": {
+    "lat": 12.8634037,
+    "lng": 74.8432387,
+    "source": "photon"
+  },
+  "Kandathpalli": {
+    "lat": 12.8702259,
+    "lng": 74.83214389999999,
+    "source": "google-web"
+  },
+  "Mandi": {
+    "lat": 12.9226824,
+    "lng": 74.8468776,
+    "source": "photon"
+  },
+  "Gokarnath Temple": {
+    "lat": 12.8759247,
+    "lng": 74.8313832,
+    "source": "photon"
+  },
+  "Kudroli": {
+    "lat": 12.8765518,
+    "lng": 74.8302397,
+    "source": "nominatim"
+  },
+  "Bokkapatna": {
+    "lat": 12.8790089,
+    "lng": 74.827776,
+    "source": "nominatim"
+  },
+  "Boloor": {
+    "lat": 12.8866121,
+    "lng": 74.8247716,
+    "source": "nominatim"
+  },
+  "Sulthan Battery": {
+    "lat": 12.8897236,
+    "lng": 74.8215995,
+    "source": "nominatim"
+  },
+  "PVS": {
+    "lat": 12.8737884,
+    "lng": 74.8408485,
+    "source": "nominatim"
+  },
+  "Empire Mall": {
+    "lat": 12.8797167,
+    "lng": 74.8403994,
+    "source": "nominatim"
+  },
+  "Ballalbagh": {
+    "lat": 12.8823013,
+    "lng": 74.8382851,
+    "source": "google-web"
+  },
+  "Saibeen Complex": {
+    "lat": 12.8852147,
+    "lng": 74.8394237,
+    "source": "nominatim"
+  },
+  "Kapikad": {
+    "lat": 12.8924292,
+    "lng": 74.839251,
+    "source": "google-web"
+  },
+  "Balebail": {
+    "lat": 12.8971226,
+    "lng": 74.8502934,
+    "source": "google-web"
+  },
+  "Kottara Cross": {
+    "lat": 12.9078642,
+    "lng": 74.8377187,
+    "source": "photon"
+  },
+  "Kuntikana": {
+    "lat": 12.8977094,
+    "lng": 74.8437064,
+    "source": "photon"
+  },
+  "Mullakadu": {
+    "lat": 12.913043,
+    "lng": 74.8537216,
+    "source": "google-web"
+  },
+  "Maravoor": {
+    "lat": 12.9410492,
+    "lng": 74.8660801,
+    "source": "google-web"
+  },
+  "Hoige Bazar": {
+    "lat": 12.8682333,
+    "lng": 74.840128,
+    "source": "photon"
+  },
+  "Bolar": {
+    "lat": 12.8468042,
+    "lng": 74.8430182,
+    "source": "nominatim"
+  },
+  "Jeppu Market": {
+    "lat": 12.8466264,
+    "lng": 74.8555207,
+    "source": "photon"
+  },
+  "Hampankatta": {
+    "lat": 12.8691203,
+    "lng": 74.843432,
+    "source": "nominatim"
+  },
+  "Padavinangadi": {
+    "lat": 12.914273,
+    "lng": 74.867464,
+    "source": "google-web"
+  },
+  "Pacchanady": {
+    "lat": 12.9232584,
+    "lng": 74.87649329999999,
+    "source": "google-web"
+  },
+  "Bajpe Aerodrome": {
+    "lat": 12.9546178,
+    "lng": 74.8847182,
+    "source": "nominatim"
+  },
+  "Faisalnagar": {
+    
+    "lat": 12.8618753,
+    "lng": 74.8953,
+    "source": "google-web"
+  },
+  "Mulihitlu": {
+    "lat": 12.8453185,
+    "lng": 74.8471599,
+    "source": "nominatim"
+  },
+  "Maroli": {
+    "lat": 12.8752108,
+    "lng": 74.8781208,
+    "source": "nominatim"
+  },
+  "Canara College": {
+    "lat": 12.8788605,
+    "lng": 74.8417948,
+    "source": "nominatim"
+  },
+  "Urva Market": {
+    "lat": 12.9004746,
+    "lng": 74.8360437,
+    "source": "nominatim"
+  },
+  "Shediguri": {
+    "lat": 12.9002897,
+    "lng": 74.8258618,
+    "source": "google-web"
+  },
+  "Dombel": {
+    "lat": 12.903011,
+    "lng": 74.8232353,
+    "source": "nominatim"
+  },
+  "Derebail": {
+    "lat": 12.9082864,
+    "lng": 74.8423615,
+    "source": "nominatim"
+  },
+  "Akashbhavan": {
+    "lat": 12.9133951,
+    "lng": 74.844666,
+    "source": "photon"
+  },
+  "Thokkottu": {
+    "lat": 12.8174705,
+    "lng": 74.8452304,
+    "source": "nominatim"
+  },
+  "Kotekar": {
+    "lat": 12.7929,
+    "lng": 74.8722,
+    "source": "web: mapcarta Kotekara"
+  },
+  "Beeri": {
+    "lat": 12.7867113,
+    "lng": 74.8601698,
+    "source": "photon"
+  },
+  "Talapady": {
+    "lat": 12.7673913,
+    "lng": 74.8697907,
+    "source": "nominatim"
+  },
+  "Kinya": {
+    "lat": 12.778341,
+    "lng": 74.8889552,
+    "source": "google-web"
+  },
+  "Ullal": {
+    "lat": 12.7923655,
+    "lng": 74.8548862,
+    "source": "nominatim"
+  },
+  "Someshwar": {
+    "lat": 12.8050661,
+    "lng": 74.8688806,
+    "source": "google-web"
+  },
+  "Eliaradavu": {
+    "lat": 12.8376255,
+    "lng": 74.9079121,
+    "source": "google-maps-web"
+  },
+  "Ullal Launch Jetty": {
+    "lat": 12.835653,
+    "lng": 74.8326191,
+    "source": "google-maps-web"
+  },
+  "Kotepura": {
+    "lat": 12.8208952,
+    "lng": 74.8405206,
+    "source": "google-web"
+  },
+  "Kottara Chowki": {
+    "lat": 12.9102126,
+    "lng": 74.8363056,
+    "source": "nominatim"
+  },
+  "Panambur": {
+    "lat": 12.9535736,
+    "lng": 74.8031577,
+    "source": "nominatim"
+  },
+  "Kana": {
+    "lat": 12.9806499,
+    "lng": 74.8169556,
+    "source": "nominatim"
+  },
+  "Chokkabettu": {
+    "lat": 12.9967761,
+    "lng": 74.8059738,
+    "source": "nominatim"
+  },
+  "Mangalpete": {
+    "lat": 12.9937922,
+    "lng": 74.8389932,
+    "source": "photon"
+  },
+  "MRPL": {
+    "lat": 12.8900639,
+    "lng": 74.8577442,
+    "source": "nominatim"
+  },
+  "Kuthethur": {
+    "lat": 13.0133956,
+    "lng": 74.8506894,
+    "source": "google-web"
+  },
+  "Kaithakurneri": {
+    "lat": 13.0003351,
+    "lng": 74.8552414,
+    "source": "google-web"
+  },
+  "Mason Road": {
+    "lat": 12.8634037,
+    "lng": 74.8432387,
+    "source": "photon"
+  },
+  "Janatha Colony": {
+    "lat": 12.8724668,
+    "lng": 74.8425238,
+    "source": "photon"
+  },
+  "Madhyapadavu": {
+    "lat": 12.885902399999999,
+    "lng": 74.8663771,
+    "source": "google-web"
+  },
+  "Bhatrakere": {
+    "lat": 12.9961008,
+    "lng": 74.8865088,
+    "source": "nominatim"
+  },
+  "Kattalsara": {
+    "lat": 13.003039,
+    "lng": 74.8998871,
+    "source": "google-maps-web"
+  },
+  "Bejai Church": {
+    "lat": 12.8840049,
+    "lng": 74.846583,
+    "source": "nominatim"
+  },
+  "Deralakatte": {
+    "lat": 12.8087749,
+    "lng": 74.8937422,
+    "source": "google-web"
+  },
+  "Mangalore University": {
+    "lat": 12.8650149,
+    "lng": 74.8410816,
+    "source": "nominatim"
+  },
+  "Konaje": {
+    "lat": 12.817115,
+    "lng": 74.921277,
+    "source": "google-web"
+  },
+  "Inoli": {
+    "lat": 12.8638558,
+    "lng": 74.9518669,
+    "source": "google-web"
+  },
+  "Soorinje": {
+    "lat": 13.0243211,
+    "lng": 74.8392103,
+    "source": "nominatim"
+  },
+  "Tibar": {
+    "lat": 13.0335192,
+    "lng": 74.8483032,
+    "source": "google-maps-web"
+  },
+  "Maddur": {
+    "lat": 12.8701609,
+    "lng": 74.8777881,
+    "source": "google-web"
+  },
+  "Natekal": {
+    "lat": 12.8020234,
+    "lng": 74.9037226,
+    "source": "photon"
+  },
+  "Manjanady": {
+    "lat": 12.794577,
+    "lng": 74.9038769,
+    "source": "google-web"
+  },
+  "Thaudugoli": {
+    "lat": 12.7774959,
+    "lng": 74.9278073,
+    "source": "google-web"
+  },
+  "Kuthar": {
+    "lat": 12.8226105,
+    "lng": 74.8796926,
+    "source": "google-web"
+  },
+  "Fajir": {
+    "lat": 12.8449197,
+    "lng": 74.9429656,
+    "source": "google-web"
+  },
+  "Harekal": {
+    "lat": 12.8509674,
+    "lng": 74.9173682,
+    "source": "google-web"
+  },
+  "Pavoor": {
+    "lat": 12.8505301,
+    "lng": 74.9391792,
+    "source": "google-web"
+  },
+  "Chitrapur": {
+    "lat": 12.9510946,
+    "lng": 74.8012858,
+    "source": "photon"
+  },
+  "Hosabettu": {
+    "lat": 12.9675524,
+    "lng": 74.798009,
+    "source": "nominatim"
+  }
+}
