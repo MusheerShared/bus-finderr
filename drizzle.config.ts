@@ -1,6 +1,6 @@
 import { defineConfig } from "drizzle-kit";
 
-/** drizzle-kit reads the local .env automatically; the fallback is only for `generate`. */
+/** drizzle reads the local .env automatically; the fallback is only for `generate`. */
 export default defineConfig({
   schema: "./src/db/schema.ts",
   out: "./drizzle",
