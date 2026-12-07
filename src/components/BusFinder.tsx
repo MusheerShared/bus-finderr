@@ -31,7 +31,14 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { analyticsEnabled, setAnalyticsOptOut, track } from "@/lib/analytics";
 import { BUS_COLORS } from "@/lib/bus-colors";
+import {
+  type BusRoute,
+  type BusStopRecord,
+  searchMangaluruBuses,
+  setBusData,
+} from "@/lib/busRouteSearch";
 import { type Place, searchPlaces } from "@/lib/geocode";
 import {
   type BusLeg,
@@ -41,22 +48,35 @@ import {
 } from "@/lib/itinerary";
 import hexIndexData from "../../hex_index.json";
 import routesData from "../../routes.json";
-import {
-  type BusRoute,
-  type BusStopRecord,
-  searchMangaluruBuses,
-  setBusData,
-} from "@/lib/busRouteSearch";
 import stopsData from "../../stops.json";
 import MangaluruHexMap from "./MangaluruHexMap";
 
-setBusData({
-  routes: routesData as BusRoute[],
-  stops: stopsData as unknown as Record<string, BusStopRecord>,
-  hexIndex: hexIndexData as Record<string, string[]>,
-});
+type StopDb = Record<string, BusStopRecord>;
+type BusDataPayload = {
+  version: number;
+  routes: BusRoute[];
+  stops: StopDb;
+  hexIndex: Record<string, string[]>;
+};
 
-const stopDb = stopsData as unknown as Record<string, BusStopRecord>;
+// Bundled JSON is the offline fallback; the API replaces it when available.
+let stopDb: StopDb = stopsData as unknown as StopDb;
+
+function applyBusData(data: BusDataPayload): void {
+  setBusData({
+    routes: data.routes,
+    stops: data.stops,
+    hexIndex: data.hexIndex,
+  });
+  stopDb = data.stops;
+}
+
+const bundledBusData: BusDataPayload = {
+  version: 0,
+  routes: routesData as BusRoute[],
+  stops: stopsData as unknown as StopDb,
+  hexIndex: hexIndexData as Record<string, string[]>,
+};
 
 interface Spot {
   label: string;
@@ -83,6 +103,41 @@ function parseCoords(text: string): LatLng | null {
 
 const fmtDist = (m: number) =>
   m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${m} m`;
+
+type PlaceKind = "gps" | "typed" | "map_pin" | "stop";
+
+function placeKind(spot: Spot): PlaceKind {
+  if (spot.label === MY_LOCATION) return "gps";
+  if (spot.label === "Dropped pin") return "map_pin";
+  if (stopDb[spot.label]) return "stop";
+  return "typed";
+}
+
+/** Destination never has a "gps" type; typed coordinates count as a place. */
+function destKind(spot: Spot): "stop" | "place" | "map_pin" {
+  const kind = placeKind(spot);
+  return kind === "stop" || kind === "map_pin" ? kind : "place";
+}
+
+function itineraryEventPayload(
+  itinerary: Itinerary,
+  kind: "itinerary_view" | "itinerary_select",
+) {
+  const busLegs = itinerary.legs.filter(
+    (leg): leg is BusLeg => leg.kind === "bus",
+  );
+  return {
+    type: kind as "itinerary_view" | "itinerary_select",
+    transfers: itinerary.transfers,
+    routeNos: busLegs.map((leg) => leg.bus),
+    boardStop: busLegs[0]?.board ?? "",
+    alightStop: busLegs[busLegs.length - 1]?.alight ?? "",
+    transferStop: busLegs.length > 1 ? (busLegs[0]?.alight ?? null) : null,
+    totalMins: itinerary.totalMins,
+    walkStartM: itinerary.walkStartMeters,
+    walkEndM: itinerary.walkEndMeters,
+  };
+}
 
 function stopMatches(text: string, limit = 4): Suggestion[] {
   const q = text
@@ -167,7 +222,16 @@ function PlaceInput(props: {
     const timer = setTimeout(async () => {
       setLoading(true);
       try {
-        setPlaces(await searchPlaces(value, ctrl.signal));
+        const found = await searchPlaces(value, ctrl.signal);
+        if (ctrl.signal.aborted) return;
+        setPlaces(found);
+        if (found.length === 0) {
+          track({
+            type: "client_event",
+            name: "geocode_empty",
+            payload: { query: value.slice(0, 80) },
+          });
+        }
       } catch {
         /* aborted */
       } finally {
@@ -263,10 +327,11 @@ function PlaceInput(props: {
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => choose(s)}
                     onMouseEnter={() => setActive(i)}
-                    className={`flex min-h-11 w-full cursor-pointer items-center gap-3 px-3 py-2 text-left text-base transition-colors ${i === active
+                    className={`flex min-h-11 w-full cursor-pointer items-center gap-3 px-3 py-2 text-left text-base transition-colors ${
+                      i === active
                         ? "bg-muted-surface text-app-fg"
                         : "text-app-fg hover:bg-muted-surface"
-                      }`}
+                    }`}
                   >
                     <Icon
                       className="h-5 w-5 shrink-0 text-brand"
@@ -458,6 +523,10 @@ export default function BusFinder() {
     "all",
   );
   const [darkMode, setDarkMode] = useState(false);
+  const [dataReady, setDataReady] = useState(false);
+  const [dataSource, setDataSource] = useState<"api" | "bundled">("bundled");
+  const [noticeVisible, setNoticeVisible] = useState(false);
+  const [optedOut, setOptedOut] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -476,7 +545,10 @@ export default function BusFinder() {
         setOrigin((prev) => prev ?? { label: MY_LOCATION, coords: point });
         setOriginText((prev) => prev || MY_LOCATION);
       },
-      () => setGeoStatus("Location blocked. Type your start place instead."),
+      () => {
+        setGeoStatus("Location blocked. Type your start place instead.");
+        track({ type: "client_event", name: "geolocation_denied" });
+      },
       { enableHighAccuracy: true, timeout: 10_000, maximumAge: 60_000 },
     );
   }, []);
@@ -484,6 +556,35 @@ export default function BusFinder() {
   useEffect(() => {
     requestLocation();
   }, [requestLocation]);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const response = await fetch("/api/bus-data", { cache: "no-store" });
+        if (!response.ok) throw new Error(`bus-data ${response.status}`);
+        const data = (await response.json()) as BusDataPayload;
+        if (cancelled) return;
+        applyBusData(data);
+        setDataSource("api");
+      } catch {
+        if (!cancelled) {
+          applyBusData(bundledBusData);
+          setDataSource("bundled");
+        }
+      } finally {
+        if (!cancelled) setDataReady(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    setOptedOut(!analyticsEnabled());
+    setNoticeVisible(true);
+  }, []);
 
   useEffect(() => {
     const stored = window.localStorage.getItem("mangaluru-bus-theme");
@@ -507,6 +608,7 @@ export default function BusFinder() {
     setItineraries(null);
     setSelectedId(null);
     setLoading(true);
+    const started = performance.now();
     try {
       const search = await searchMangaluruBuses({
         currentLat: from.coords[0],
@@ -514,10 +616,25 @@ export default function BusFinder() {
         targetQueryOrCoords: { lat: to.coords[0], lng: to.coords[1] },
         includeIndirect: true,
       });
+      const latencyMs = Math.round(performance.now() - started);
+
       if (search.status !== "ok") {
         setError(search.message ?? "No buses found for this trip.");
+        track({
+          type: "search",
+          originType: placeKind(from),
+          origin: from.coords,
+          dest: to.coords,
+          destType: destKind(to),
+          destLabel: to.label,
+          status: search.status === "out_of_area" ? "error" : "not_found",
+          directCount: 0,
+          indirectCount: 0,
+          latencyMs,
+        });
         return;
       }
+
       const list = buildItineraries(
         stopDb,
         from.coords,
@@ -529,8 +646,28 @@ export default function BusFinder() {
       setItineraries(list);
       setSelectedId(list[0]?.id ?? null);
       setSheetOpen(true); // reveal routes on mobile, while leaving the map a tap away
+      track({
+        type: "search",
+        originType: placeKind(from),
+        origin: from.coords,
+        dest: to.coords,
+        destType: destKind(to),
+        destLabel: to.label,
+        status: list.length === 0 ? "no_route" : "ok",
+        directCount: search.direct.length,
+        indirectCount: search.indirect.length,
+        bestTotalMins: list[0]?.totalMins ?? null,
+        bestWalkStartM: list[0]?.walkStartMeters ?? null,
+        bestWalkEndM: list[0]?.walkEndMeters ?? null,
+        latencyMs,
+      });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Search failed.");
+      track({
+        type: "client_event",
+        name: "api_error",
+        payload: { where: "search" },
+      });
     } finally {
       setLoading(false);
     }
@@ -549,14 +686,26 @@ export default function BusFinder() {
     const to = override?.to ?? (await resolveText(destText, dest));
     setLoading(false);
 
-    if (!from)
+    if (!from) {
+      track({
+        type: "client_event",
+        name: "geocode_empty",
+        payload: { field: "from" },
+      });
       return setError(
         `We couldn't find "${originText}" in Mangaluru. Try a nearby landmark.`,
       );
-    if (!to)
+    }
+    if (!to) {
+      track({
+        type: "client_event",
+        name: "geocode_empty",
+        payload: { field: "to" },
+      });
       return setError(
         `We couldn't find "${destText}" in Mangaluru. Try a nearby landmark, or tap the map.`,
       );
+    }
 
     setOrigin(from);
     setOriginText(from.label);
@@ -568,12 +717,22 @@ export default function BusFinder() {
   const pickOrigin = (s: Spot) => {
     setOrigin(s);
     setOriginText(s.label);
+    track({
+      type: "client_event",
+      name: "suggestion_picked",
+      payload: { field: "from" },
+    });
     if (dest) void handleSearch({ from: s, to: dest });
   };
 
   const pickDest = (s: Spot) => {
     setDest(s);
     setDestText(s.label);
+    track({
+      type: "client_event",
+      name: "suggestion_picked",
+      payload: { field: "to" },
+    });
     if (origin || originText.trim())
       void handleSearch({ to: s, from: origin ?? undefined });
   };
@@ -612,12 +771,12 @@ export default function BusFinder() {
   const selected = itineraries?.find((i) => i.id === selectedId) ?? null;
   const mapSummary = selected
     ? `Map showing ${selected.transfers === 0 ? "a direct" : `a ${selected.transfers}-transfer`} route from ${origin?.label ?? "your location"} to ${dest?.label ?? "your destination"}. ${selected.legs
-      .map((leg) =>
-        leg.kind === "walk"
-          ? `Walk to ${leg.toLabel}.`
-          : `Board bus ${leg.bus} at ${leg.board} and get off at ${leg.alight}.`,
-      )
-      .join(" ")}`
+        .map((leg) =>
+          leg.kind === "walk"
+            ? `Walk to ${leg.toLabel}.`
+            : `Board bus ${leg.bus} at ${leg.board} and get off at ${leg.alight}.`,
+        )
+        .join(" ")}`
     : "Map of Mangaluru. Search for a trip to see the route drawn here.";
 
   return (
@@ -705,8 +864,8 @@ export default function BusFinder() {
 
             <Button
               type="submit"
-              disabled={loading}
-              aria-busy={loading}
+              disabled={loading || !dataReady}
+              aria-busy={loading || !dataReady}
               className="min-h-11 w-full bg-accent-cta text-[var(--color-on-accent)] hover:bg-accent-cta/90 focus-visible:ring-focus"
             >
               {loading ? (
@@ -741,6 +900,42 @@ export default function BusFinder() {
           <p className="text-xs text-muted-ink">
             Tip: you can also tap the map to drop the destination pin.
           </p>
+
+          {noticeVisible && (
+            <div className="rounded-lg border border-line bg-muted-surface p-3 text-xs text-muted-ink">
+              <div className="flex items-start justify-between gap-2">
+                <p>
+                  We count searches anonymously to help improve bus services. No
+                  precise location, name or IP is stored.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setNoticeVisible(false)}
+                  aria-label="Dismiss notice"
+                  className="min-h-11 min-w-11 cursor-pointer rounded-md px-2 text-muted-ink hover:text-app-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                >
+                  ×
+                </button>
+              </div>
+              <label className="mt-2 flex min-h-11 cursor-pointer items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={optedOut}
+                  onChange={(event) => {
+                    const next = event.target.checked;
+                    setOptedOut(next);
+                    setAnalyticsOptOut(next);
+                  }}
+                  className="h-4 w-4 accent-[var(--color-focus)]"
+                />
+                Don&apos;t count my usage
+              </label>
+              <p className="mt-1">
+                Data loaded from{" "}
+                {dataSource === "api" ? "the server" : "the bundled copy"}.
+              </p>
+            </div>
+          )}
         </div>
       </aside>
 
@@ -754,9 +949,10 @@ export default function BusFinder() {
           userCoords={origin?.coords ?? null}
           targetCoords={dest?.coords ?? null}
           legs={selected?.legs ?? []}
-          onPickDestination={(coords) =>
-            pickDest({ label: "Dropped pin", coords })
-          }
+          onPickDestination={(coords) => {
+            track({ type: "client_event", name: "pin_dropped" });
+            pickDest({ label: "Dropped pin", coords });
+          }}
         />
       </section>
 
@@ -848,6 +1044,12 @@ export default function BusFinder() {
               ))}
             </fieldset>
 
+            {!dataReady && (
+              <output className="block h-24 animate-pulse rounded-xl bg-muted-surface">
+                <span className="sr-only">Loading bus data</span>
+              </output>
+            )}
+
             {loading && (
               <div className="space-y-3" aria-busy="true">
                 {[0, 1, 2].map((i) => (
@@ -886,15 +1088,21 @@ export default function BusFinder() {
                 return (
                   <Card
                     key={it.id}
-                    className={`gap-0 border p-3 transition-colors ${open
+                    className={`gap-0 border p-3 transition-colors ${
+                      open
                         ? "border-brand bg-muted-surface"
                         : "border-line bg-surface hover:border-brand"
-                      }`}
+                    }`}
                   >
                     <Button
                       type="button"
                       variant="ghost"
-                      onClick={() => setSelectedId(open ? null : it.id)}
+                      onClick={() => {
+                        setSelectedId(open ? null : it.id);
+                        if (!open)
+                          track(itineraryEventPayload(it, "itinerary_view"));
+                        track(itineraryEventPayload(it, "itinerary_select"));
+                      }}
                       className="h-auto min-h-11 w-full justify-start whitespace-normal p-2 text-left focus-visible:ring-focus"
                       aria-expanded={open}
                       aria-controls={`steps-${it.id}`}

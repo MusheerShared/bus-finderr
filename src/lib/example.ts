@@ -9,14 +9,18 @@ import {
 //   targetQueryOrCoords: "Kavoor, Mangaluru"
 const result = await searchMangaluruBuses({
   currentLat: 12.9404282,
-  currentLng:74.8516548,
+  currentLng: 74.8516548,
   targetQueryOrCoords: "Kavoor",
   includeIndirect: true,
-  
 });
 
 console.log("status:", result.status);
-console.log("from:", result.selectedStartStop, "-> to:", result.selectedEndStop);
+console.log(
+  "from:",
+  result.selectedStartStop,
+  "-> to:",
+  result.selectedEndStop,
+);
 
 console.log("\nDIRECT:");
 console.log(JSON.stringify(toCompactDirectRoutes(result.direct), null, 2));

@@ -1,11 +1,47 @@
 {
-  "Padangady": { "lat": 12.9140, "lng": 74.8680, "source": "web: Padavinangady/Padangady bus stop area" },
-  "Kotekar": { "lat": 12.7929, "lng": 74.8722, "source": "web: mapcarta Kotekara" },
-  "Eliaradavu": { "lat": 12.8376255, "lng": 74.9079121, "source": "google-maps-web" },
-  "Tibar": { "lat": 13.0335192, "lng": 74.8483032, "source": "google-maps-web" },
-  "Kannurbettu": { "lat": 12.8667218, "lng": 74.9067082, "source": "google-maps-web" },
-  "Kolthamajal": { "lat": 12.9390, "lng": 74.9460, "source": "web: route 12B between Addoor and Polali" },
-  "Pacchanady Beggari Colony": { "lat": 12.9232584, "lng": 74.8764933, "source": "google-maps-web" },
-  "Ullal Launch Jetty": { "lat": 12.8356530, "lng": 74.8326191, "source": "google-maps-web" },
-  "Kattalsara": { "lat": 13.0030390, "lng": 74.8998871, "source": "google-maps-web" }
+  "Padangady": {
+    "lat": 12.914,
+    "lng": 74.868,
+    "source": "web: Padavinangady/Padangady bus stop area"
+  },
+  "Kotekar": {
+    "lat": 12.7929,
+    "lng": 74.8722,
+    "source": "web: mapcarta Kotekara"
+  },
+  "Eliaradavu": {
+    "lat": 12.8376255,
+    "lng": 74.9079121,
+    "source": "google-maps-web"
+  },
+  "Tibar": {
+    "lat": 13.0335192,
+    "lng": 74.8483032,
+    "source": "google-maps-web"
+  },
+  "Kannurbettu": {
+    "lat": 12.8667218,
+    "lng": 74.9067082,
+    "source": "google-maps-web"
+  },
+  "Kolthamajal": {
+    "lat": 12.939,
+    "lng": 74.946,
+    "source": "web: route 12B between Addoor and Polali"
+  },
+  "Pacchanady Beggari Colony": {
+    "lat": 12.9232584,
+    "lng": 74.8764933,
+    "source": "google-maps-web"
+  },
+  "Ullal Launch Jetty": {
+    "lat": 12.835653,
+    "lng": 74.8326191,
+    "source": "google-maps-web"
+  },
+  "Kattalsara": {
+    "lat": 13.003039,
+    "lng": 74.8998871,
+    "source": "google-maps-web"
+  }
 }

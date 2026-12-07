@@ -11,15 +11,19 @@ function naturalCompare(a: string, b: string): number {
   return a.localeCompare(b);
 }
 
-import type { BusRoute, BusStopRecord } from "../src/lib/busRouteSearch";
 import { db } from "../src/db";
 import { hexStopCoverage, routeStops, routes, stops } from "../src/db/schema";
+import type { BusRoute, BusStopRecord } from "../src/lib/busRouteSearch";
 
 const outDir = process.argv[2]
   ? path.resolve(process.cwd(), process.argv[2])
   : path.resolve(process.cwd(), "..");
 
-const stopRows = await db.select().from(stops).where(eq(stops.isActive, true));
+const stopRows = await db
+  .select()
+  .from(stops)
+  .where(eq(stops.isActive, true))
+  .orderBy(asc(stops.id));
 const routeRows = (
   await db.select().from(routes).where(eq(routes.isActive, true))
 ).sort((a, b) => naturalCompare(a.routeNo, b.routeNo));
@@ -45,7 +49,7 @@ const routesOut: BusRoute[] = routeRows.map((route) => ({
   stops: stopsByRoute.get(route.id) ?? [],
 }));
 
-const stopsOut: Record<string, BusStopRecord> = {};
+const stopsOut: Record<string, BusStopRecord & { source: string }> = {};
 for (const stop of stopRows) {
   const serving = routesOut
     .filter((route) => route.stops.includes(stop.name))
@@ -57,6 +61,7 @@ for (const stop of stopRows) {
     lng: stop.lng,
     hexId: stop.hexId,
     routes: serving,
+    source: stop.geocodeSource ?? "manual",
   };
 }
 

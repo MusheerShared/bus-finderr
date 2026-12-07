@@ -1,6 +1,5 @@
 import fs from "node:fs/promises";
 import { eq, sql } from "drizzle-orm";
-import type { BusRoute, BusStopRecord } from "../src/lib/busRouteSearch";
 import { db } from "../src/db";
 import {
   dataVersions,
@@ -10,9 +9,16 @@ import {
   routes,
   stops,
 } from "../src/db/schema";
+import type { BusRoute, BusStopRecord } from "../src/lib/busRouteSearch";
 import { cellCenter, coverageForStop } from "../src/lib/hex";
 
-type Source = "override" | "cache" | "manual";
+type Source = string;
+
+const DEFAULT_SOURCES = {
+  override: "override",
+  cache: "cache",
+  manual: "manual",
+} as const;
 
 const root = new URL("../", import.meta.url);
 const readJson = async (name: string) =>
@@ -21,7 +27,7 @@ const readJson = async (name: string) =>
 const routesJson = (await readJson("routes.json")) as BusRoute[];
 const stopsJson = (await readJson("stops.json")) as Record<
   string,
-  BusStopRecord
+  BusStopRecord & { source?: string }
 >;
 const hexIndexJson = (await readJson("hex_index.json")) as Record<
   string,
@@ -35,17 +41,19 @@ const cache = (await readJson("geo_cache.json")) as Record<string, unknown>;
 
 const stopIds = new Map<string, number>();
 const needsReview: string[] = [];
-const sourceCounts = { override: 0, cache: 0, manual: 0 };
+const sourceCounts: Record<string, number> = {};
 
 await db.transaction(async (tx) => {
   // 1. Stops (upsert by exact name).
   for (const [name, stop] of Object.entries(stopsJson)) {
-    const source: Source = overrides[name]
-      ? "override"
-      : cache[name]
-        ? "cache"
-        : "manual";
-    sourceCounts[source] += 1;
+    const source: Source =
+      stop.source ??
+      (overrides[name]
+        ? DEFAULT_SOURCES.override
+        : cache[name]
+          ? DEFAULT_SOURCES.cache
+          : DEFAULT_SOURCES.manual);
+    sourceCounts[source] = (sourceCounts[source] ?? 0) + 1;
     const missingCoords = stop.lat == null || stop.lng == null;
     if (missingCoords) needsReview.push(name);
 

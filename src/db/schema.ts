@@ -87,7 +87,7 @@ export const stops = pgTable(
     lat: doublePrecision("lat"),
     lng: doublePrecision("lng"),
     hexId: text("hex_id"),
-    geocodeSource: geocodeSource("geocode_source").default("manual"),
+    geocodeSource: text("geocode_source").default("manual"),
     needsReview: boolean("needs_review").default(false).notNull(),
     isActive: boolean("is_active").default(true).notNull(),
     createdAt: timestamp("created_at", { withTimezone: true })

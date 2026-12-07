@@ -8,6 +8,13 @@
       "when": 1796566160236,
       "tag": "0000_windy_surge",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796623410369,
+      "tag": "0001_salty_wallop",
+      "breakpoints": true
     }
   ]
 }

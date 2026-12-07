@@ -16,7 +16,7 @@
  * city bounding box used for validation.
  */
 
-import { gridDisk, greatCircleDistance, latLngToCell, UNITS } from "h3-js";
+import { greatCircleDistance, gridDisk, latLngToCell, UNITS } from "h3-js";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -51,7 +51,12 @@ export interface BusData {
 }
 
 /** Status of a place resolution / area check. */
-export type PlaceStatus = "ok" | "out_of_area" | "not_found" | "invalid" | "error";
+export type PlaceStatus =
+  | "ok"
+  | "out_of_area"
+  | "not_found"
+  | "invalid"
+  | "error";
 
 /** Result of resolving a place name or coordinate pair. */
 export interface PlaceResolution {
@@ -152,7 +157,12 @@ export interface SearchMangaluruBusesParams {
 
 /** Structured result returned by `searchMangaluruBuses`. */
 export interface SearchMangaluruBusesResult {
-  status: "ok" | "out_of_area" | "no_stops_near_current" | "no_stops_near_target" | "error";
+  status:
+    | "ok"
+    | "out_of_area"
+    | "no_stops_near_current"
+    | "no_stops_near_target"
+    | "error";
   message?: string;
   current: PlaceResolution;
   target: PlaceResolution;
@@ -205,12 +215,14 @@ export async function loadBusData(): Promise<BusData> {
   const fs = (await import(/* webpackIgnore: true */ fsSpecifier)) as {
     readFile(path: string, encoding: string): Promise<string>;
   };
-  const path = (await import(/* webpackIgnore: true */ pathSpecifier)).default as {
+  const path = (await import(/* webpackIgnore: true */ pathSpecifier))
+    .default as {
     dirname(p: string): string;
     resolve(...parts: string[]): string;
     join(...parts: string[]): string;
   };
-  const nodeUrl = (await import(/* webpackIgnore: true */ urlSpecifier)).default as {
+  const nodeUrl = (await import(/* webpackIgnore: true */ urlSpecifier))
+    .default as {
     fileURLToPath(url: string): string;
   };
   const moduleDir = path.dirname(nodeUrl.fileURLToPath(import.meta.url));
@@ -233,15 +245,16 @@ export async function loadBusData(): Promise<BusData> {
       const stops = JSON.parse(stopsRaw) as Record<string, BusStopRecord>;
       let hexIndex: Record<string, string[]> = {};
       try {
-        hexIndex = JSON.parse(await fs.readFile(path.join(dir, "hex_index.json"), "utf8")) as Record<
-          string,
-          string[]
-        >;
+        hexIndex = JSON.parse(
+          await fs.readFile(path.join(dir, "hex_index.json"), "utf8"),
+        ) as Record<string, string[]>;
       } catch {
         // Rebuild the index from stops.json when hex_index.json is unavailable.
         for (const stop of Object.values(stops)) {
           if (!stop.hexId) continue;
-          (hexIndex[stop.hexId] ??= []).push(stop.name);
+          const list = hexIndex[stop.hexId] ?? [];
+          list.push(stop.name);
+          hexIndex[stop.hexId] = list;
         }
       }
       cachedData = { routes, stops, hexIndex };
@@ -281,7 +294,8 @@ export function haversineMeters(a: LatLng, b: LatLng): number {
   const lat1 = a.lat * toRad;
   const lat2 = b.lat * toRad;
   const h =
-    Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
   return 2 * 6_371_000 * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
@@ -300,7 +314,10 @@ function distanceMeters(a: LatLng, b: LatLng): number {
  * Reverse-geocode a coordinate and decide whether the area name mentions
  * Mangaluru (Mangalore) or Dakshina Kannada.
  */
-async function reverseGeocodeArea(lat: number, lng: number): Promise<{
+async function reverseGeocodeArea(
+  lat: number,
+  lng: number,
+): Promise<{
   displayName: string;
   isMangaluru: boolean;
 } | null> {
@@ -317,7 +334,10 @@ async function reverseGeocodeArea(lat: number, lng: number): Promise<{
   });
   if (!res.ok) return null;
 
-  const body = (await res.json()) as { display_name?: string; address?: Record<string, string> };
+  const body = (await res.json()) as {
+    display_name?: string;
+    address?: Record<string, string>;
+  };
   const displayName = body.display_name ?? "";
   const combined = `${displayName} ${Object.values(body.address ?? {}).join(" ")}`;
   return {
@@ -344,7 +364,14 @@ async function assessCoordinates(
   }
 
   if (isInMangaluru(lat, lng)) {
-    return { status: "ok", lat, lng, displayName: null, isInMangalore: true, source };
+    return {
+      status: "ok",
+      lat,
+      lng,
+      displayName: null,
+      isInMangalore: true,
+      source,
+    };
   }
 
   let reverse: Awaited<ReturnType<typeof reverseGeocodeArea>> = null;
@@ -354,7 +381,14 @@ async function assessCoordinates(
     // Network failure must not turn into a wrong "ok".
   }
   if (reverse?.isMangaluru) {
-    return { status: "ok", lat, lng, displayName: reverse.displayName, isInMangalore: true, source: "reverse" };
+    return {
+      status: "ok",
+      lat,
+      lng,
+      displayName: reverse.displayName,
+      isInMangalore: true,
+      source: "reverse",
+    };
   }
 
   return {
@@ -372,15 +406,23 @@ async function assessCoordinates(
  * Resolve a place name, a "lat,lng" string, or a coordinate object to a point
  * inside Mangaluru. Uses Photon first, then Nominatim (both free, no API key).
  */
-export async function resolvePlace(query: string | LatLng): Promise<PlaceResolution> {
+export async function resolvePlace(
+  query: string | LatLng,
+): Promise<PlaceResolution> {
   if (typeof query !== "string") {
     return assessCoordinates(query?.lat, query?.lng, "input");
   }
 
   const trimmed = query.trim();
-  const coordMatch = trimmed.match(/^(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)$/);
+  const coordMatch = trimmed.match(
+    /^(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)$/,
+  );
   if (coordMatch) {
-    return assessCoordinates(Number(coordMatch[1]), Number(coordMatch[2]), "input");
+    return assessCoordinates(
+      Number(coordMatch[1]),
+      Number(coordMatch[2]),
+      "input",
+    );
   }
   if (!trimmed) {
     return {
@@ -393,8 +435,12 @@ export async function resolvePlace(query: string | LatLng): Promise<PlaceResolut
     };
   }
 
-  let outsideMangaluru: { lat: number; lng: number; displayName: string | null; source: "photon" | "nominatim" } | null =
-    null;
+  let outsideMangaluru: {
+    lat: number;
+    lng: number;
+    displayName: string | null;
+    source: "photon" | "nominatim";
+  } | null = null;
 
   // 1. Photon (biased towards central Mangaluru).
   try {
@@ -404,7 +450,9 @@ export async function resolvePlace(query: string | LatLng): Promise<PlaceResolut
     url.searchParams.set("lon", "74.85");
     url.searchParams.set("limit", "5");
 
-    const res = await fetch(url, { signal: AbortSignal.timeout(GEOCODE_TIMEOUT_MS) });
+    const res = await fetch(url, {
+      signal: AbortSignal.timeout(GEOCODE_TIMEOUT_MS),
+    });
     if (res.ok) {
       const body = (await res.json()) as {
         features?: Array<{
@@ -422,11 +470,24 @@ export async function resolvePlace(query: string | LatLng): Promise<PlaceResolut
 
         const props = feature.properties ?? {};
         const displayName =
-          [props.name, props.street, props.city ?? props.town ?? props.village, props.state, props.country]
+          [
+            props.name,
+            props.street,
+            props.city ?? props.town ?? props.village,
+            props.state,
+            props.country,
+          ]
             .filter(Boolean)
             .join(", ") || null;
         if (isInMangaluru(lat, lng)) {
-          return { status: "ok", lat, lng, displayName, isInMangalore: true, source: "photon" };
+          return {
+            status: "ok",
+            lat,
+            lng,
+            displayName,
+            isInMangalore: true,
+            source: "photon",
+          };
         }
         outsideMangaluru ??= { lat, lng, displayName, source: "photon" };
       }
@@ -509,10 +570,19 @@ export async function resolvePlace(query: string | LatLng): Promise<PlaceResolut
  * Uses expanding H3 rings (k = 0..3) from `hex_index.json` / `stops.json`,
  * then falls back to a great-circle / haversine scan of every geocoded stop.
  */
-export async function snapToStops(location: LatLng, options: SnapOptions = {}): Promise<NearbyStop[]> {
-  const { limit = 5, maxRings = DEFAULT_MAX_RINGS, maxDistanceMeters, data: provided } = options;
+export async function snapToStops(
+  location: LatLng,
+  options: SnapOptions = {},
+): Promise<NearbyStop[]> {
+  const {
+    limit = 5,
+    maxRings = DEFAULT_MAX_RINGS,
+    maxDistanceMeters,
+    data: provided,
+  } = options;
   const data = provided ?? (await loadBusData());
-  if (!Number.isFinite(location.lat) || !Number.isFinite(location.lng)) return [];
+  if (!Number.isFinite(location.lat) || !Number.isFinite(location.lng))
+    return [];
 
   const point: LatLng = { lat: location.lat, lng: location.lng };
   const usable = Object.values(data.stops).filter(
@@ -557,7 +627,10 @@ export async function snapToStops(location: LatLng, options: SnapOptions = {}): 
         seen.add(stop.name);
         result.push({
           stop,
-          distanceMeters: distanceMeters(point, { lat: stop.lat as number, lng: stop.lng as number }),
+          distanceMeters: distanceMeters(point, {
+            lat: stop.lat as number,
+            lng: stop.lng as number,
+          }),
           hexId: stop.hexId ?? cell,
           ring,
         });
@@ -573,17 +646,25 @@ export async function snapToStops(location: LatLng, options: SnapOptions = {}): 
       seen.add(stop.name);
       result.push({
         stop,
-        distanceMeters: haversineMeters(point, { lat: stop.lat as number, lng: stop.lng as number }),
-        hexId: stop.hexId ?? latLngToCell(stop.lat as number, stop.lng as number, H3_RESOLUTION),
+        distanceMeters: haversineMeters(point, {
+          lat: stop.lat as number,
+          lng: stop.lng as number,
+        }),
+        hexId:
+          stop.hexId ??
+          latLngToCell(stop.lat as number, stop.lng as number, H3_RESOLUTION),
         ring: maxRingSeen + 1,
       });
     }
   }
 
   result.sort((a, b) => a.distanceMeters - b.distanceMeters);
-  return (maxDistanceMeters == null
-    ? result
-    : result.filter((candidate) => candidate.distanceMeters <= maxDistanceMeters)
+  return (
+    maxDistanceMeters == null
+      ? result
+      : result.filter(
+          (candidate) => candidate.distanceMeters <= maxDistanceMeters,
+        )
   ).slice(0, Math.max(0, limit));
 }
 
@@ -596,7 +677,11 @@ export async function snapToStops(location: LatLng, options: SnapOptions = {}): 
  * stops are not both on the route. A reversed index order is reported as a
  * `reverse` ride (return/direction service may differ in practice).
  */
-function orderedSegment(routeStops: string[], from: string, to: string): OrderedSegment | null {
+function orderedSegment(
+  routeStops: string[],
+  from: string,
+  to: string,
+): OrderedSegment | null {
   const fromIndex = routeStops.indexOf(from);
   const toIndex = routeStops.indexOf(to);
   if (fromIndex < 0 || toIndex < 0 || fromIndex === toIndex) return null;
@@ -641,7 +726,8 @@ export async function findDirectRoutes(
     });
   }
   return results.sort(
-    (a, b) => a.stopCount - b.stopCount || a.busNumber.localeCompare(b.busNumber),
+    (a, b) =>
+      a.stopCount - b.stopCount || a.busNumber.localeCompare(b.busNumber),
   );
 }
 
@@ -721,7 +807,9 @@ export function groupIndirectByTransfer(
 ): Record<string, IndirectRouteOption[]> {
   const grouped: Record<string, IndirectRouteOption[]> = {};
   for (const option of options) {
-    (grouped[option.transferStop] ??= []).push(option);
+    const list = grouped[option.transferStop] ?? [];
+    list.push(option);
+    grouped[option.transferStop] = list;
   }
   return grouped;
 }
@@ -751,7 +839,9 @@ export interface ReadableTransfer {
  * Convert raw transfer options into `{ busNumber, from, to }` legs so callers
  * never have to show strings like "13 -> Car Street -> 1" to a user.
  */
-export function toReadableTransfers(options: IndirectRouteOption[]): ReadableTransfer[] {
+export function toReadableTransfers(
+  options: IndirectRouteOption[],
+): ReadableTransfer[] {
   return options.map((option) => {
     const firstLeg: ReadableBusLeg = {
       busNumber: option.leg1Bus,
@@ -786,8 +876,14 @@ export function toReadableTransfers(options: IndirectRouteOption[]): ReadableTra
  */
 export function groupTransfersByFirstBus(
   options: IndirectRouteOption[],
-): Record<string, Array<{ busNumber: string; from: string; to: string; thenBus: string }>> {
-  const grouped: Record<string, Array<{ busNumber: string; from: string; to: string; thenBus: string }>> = {};
+): Record<
+  string,
+  Array<{ busNumber: string; from: string; to: string; thenBus: string }>
+> {
+  const grouped: Record<
+    string,
+    Array<{ busNumber: string; from: string; to: string; thenBus: string }>
+  > = {};
   for (const transfer of toReadableTransfers(options)) {
     const list = grouped[transfer.leg1Bus] ?? [];
     list.push({
@@ -811,8 +907,15 @@ export interface CompactTransferLeg {
 export type CompactTransfer = Record<string, CompactTransferLeg>;
 
 /** Merge another from/to pair into a compact leg (arrays when values differ). */
-function mergeCompactLeg(leg: CompactTransferLeg, from: string, to: string): void {
-  const merge = (existing: string | string[], value: string): string | string[] => {
+function mergeCompactLeg(
+  leg: CompactTransferLeg,
+  from: string,
+  to: string,
+): void {
+  const merge = (
+    existing: string | string[],
+    value: string,
+  ): string | string[] => {
     if (existing === value) return existing;
     const list = Array.isArray(existing) ? existing : [existing];
     return list.includes(value) ? list : [...list, value];
@@ -825,12 +928,17 @@ function mergeCompactLeg(leg: CompactTransferLeg, from: string, to: string): voi
 export type CompactDirectRoutes = Record<string, CompactTransferLeg>;
 
 /** Minimal, display-ready direct routes, keyed by bus number. */
-export function toCompactDirectRoutes(options: DirectRouteOption[]): CompactDirectRoutes {
+export function toCompactDirectRoutes(
+  options: DirectRouteOption[],
+): CompactDirectRoutes {
   const compact: CompactDirectRoutes = {};
   for (const option of options) {
     const current = compact[option.busNumber];
     if (!current) {
-      compact[option.busNumber] = { from: option.boardingStop, to: option.alightingStop };
+      compact[option.busNumber] = {
+        from: option.boardingStop,
+        to: option.alightingStop,
+      };
     } else {
       mergeCompactLeg(current, option.boardingStop, option.alightingStop);
     }
@@ -843,7 +951,9 @@ export function toCompactDirectRoutes(options: DirectRouteOption[]): CompactDire
  * are merged into one object, so several first buses (13, 13A, 1B, ...) appear
  * together with the bus taken after the transfer. No extra metadata fields.
  */
-export function toCompactTransfers(options: IndirectRouteOption[]): CompactTransfer[] {
+export function toCompactTransfers(
+  options: IndirectRouteOption[],
+): CompactTransfer[] {
   const byTransfer = new Map<string, IndirectRouteOption[]>();
   for (const option of options) {
     const key = `${option.transferStop}|${option.alightingStop}`;
@@ -923,7 +1033,8 @@ export async function searchMangaluruBuses(
   if (target.status !== "ok" || target.lat == null || target.lng == null) {
     return {
       status: target.status === "out_of_area" ? "out_of_area" : "error",
-      message: target.message ?? "Target could not be resolved inside Mangaluru.",
+      message:
+        target.message ?? "Target could not be resolved inside Mangaluru.",
       current,
       target,
       nearbyStartStops: [],
@@ -934,10 +1045,21 @@ export async function searchMangaluruBuses(
     };
   }
 
-  const from: LatLng = { lat: current.lat as number, lng: current.lng as number };
+  const from: LatLng = {
+    lat: current.lat as number,
+    lng: current.lng as number,
+  };
   const to: LatLng = { lat: target.lat, lng: target.lng };
-  const nearbyStartStops = await snapToStops(from, { limit: maxNearbyStops, maxDistanceMeters, data });
-  const nearbyEndStops = await snapToStops(to, { limit: maxNearbyStops, maxDistanceMeters, data });
+  const nearbyStartStops = await snapToStops(from, {
+    limit: maxNearbyStops,
+    maxDistanceMeters,
+    data,
+  });
+  const nearbyEndStops = await snapToStops(to, {
+    limit: maxNearbyStops,
+    maxDistanceMeters,
+    data,
+  });
 
   if (nearbyStartStops.length === 0) {
     return {
@@ -975,7 +1097,11 @@ export async function searchMangaluruBuses(
   for (const startCandidate of nearbyStartStops) {
     for (const endCandidate of nearbyEndStops) {
       if (startCandidate.stop.name === endCandidate.stop.name) continue;
-      const options = await findDirectRoutes(startCandidate.stop.name, endCandidate.stop.name, { data });
+      const options = await findDirectRoutes(
+        startCandidate.stop.name,
+        endCandidate.stop.name,
+        { data },
+      );
       for (const option of options) {
         const key = `${option.busNumber}|${option.direction}|${option.boardingStop}|${option.alightingStop}`;
         if (!directByKey.has(key)) {
@@ -991,12 +1117,16 @@ export async function searchMangaluruBuses(
   }
 
   const direct = [...directByKey.values()].sort(
-    (a, b) => a.stopCount - b.stopCount || a.busNumber.localeCompare(b.busNumber),
+    (a, b) =>
+      a.stopCount - b.stopCount || a.busNumber.localeCompare(b.busNumber),
   );
 
   let indirect: IndirectRouteOption[] = [];
   if (includeIndirect || direct.length === 0) {
-    indirect = await findIndirectRoutes(bestStart, bestEnd, { data, maxResults: maxIndirectResults });
+    indirect = await findIndirectRoutes(bestStart, bestEnd, {
+      data,
+      maxResults: maxIndirectResults,
+    });
   }
 
   return {

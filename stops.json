@@ -96,15 +96,7 @@
     "lat": 12.8702004,
     "lng": 74.8366794,
     "hexId": "8860112757fffff",
-    "routes": [
-      "1",
-      "1B",
-      "7",
-      "13",
-      "13A",
-      "16A",
-      "31B"
-    ],
+    "routes": ["1", "1B", "7", "13", "13A", "16A", "31B"],
     "source": "nominatim"
   },
   "Mannagudda": {
@@ -112,15 +104,7 @@
     "lat": 12.8819149,
     "lng": 74.8353565,
     "hexId": "8860112703fffff",
-    "routes": [
-      "1",
-      "1B",
-      "7",
-      "13",
-      "13A",
-      "31",
-      "31B"
-    ],
+    "routes": ["1", "1B", "7", "13", "13A", "31", "31B"],
     "source": "nominatim"
   },
   "Ladyhill": {
@@ -232,9 +216,7 @@
     "lat": 12.9341439,
     "lng": 74.8250643,
     "hexId": "886011250dfffff",
-    "routes": [
-      "1"
-    ],
+    "routes": ["1"],
     "source": "photon"
   },
   "Kunjathbail": {
@@ -242,12 +224,7 @@
     "lat": 12.9404282,
     "lng": 74.8516548,
     "hexId": "8860112097fffff",
-    "routes": [
-      "1",
-      "17",
-      "17A",
-      "17B"
-    ],
+    "routes": ["1", "17", "17A", "17B"],
     "source": "nominatim"
   },
   "Lalbagh": {
@@ -300,9 +277,7 @@
     "lat": 12.9259692,
     "lng": 74.8257305,
     "hexId": "8860112543fffff",
-    "routes": [
-      "1A"
-    ],
+    "routes": ["1A"],
     "source": "nominatim"
   },
   "Thannir Bavi": {
@@ -310,9 +285,7 @@
     "lat": 12.885232,
     "lng": 74.8152887,
     "hexId": "8860112469fffff",
-    "routes": [
-      "1A"
-    ],
+    "routes": ["1A"],
     "source": "photon"
   },
   "Kodikal": {
@@ -320,9 +293,7 @@
     "lat": 12.9071952,
     "lng": 74.8306251,
     "hexId": "8860112735fffff",
-    "routes": [
-      "1B"
-    ],
+    "routes": ["1B"],
     "source": "nominatim"
   },
   "Ashoknagar": {
@@ -330,16 +301,7 @@
     "lat": 12.8947685,
     "lng": 74.8243939,
     "hexId": "886011273bfffff",
-    "routes": [
-      "2",
-      "2A",
-      "2C",
-      "2D",
-      "2E",
-      "2F",
-      "31A",
-      "31B"
-    ],
+    "routes": ["2", "2A", "2C", "2D", "2E", "2F", "31A", "31B"],
     "source": "google-web"
   },
   "Baikampady": {
@@ -394,10 +356,7 @@
     "lat": 13.0224436,
     "lng": 74.7899976,
     "hexId": "8860112ccdfffff",
-    "routes": [
-      "2",
-      "2A"
-    ],
+    "routes": ["2", "2A"],
     "source": "nominatim"
   },
   "Sasihitlu": {
@@ -405,9 +364,7 @@
     "lat": 13.0260878,
     "lng": 74.7879522,
     "hexId": "8860112ccdfffff",
-    "routes": [
-      "2A"
-    ],
+    "routes": ["2A"],
     "source": "nominatim"
   },
   "Baikampady Industrial Estate": {
@@ -415,12 +372,7 @@
     "lat": 12.9492098,
     "lng": 74.8201304,
     "hexId": "886011252bfffff",
-    "routes": [
-      "2C",
-      "2D",
-      "2E",
-      "2F"
-    ],
+    "routes": ["2C", "2D", "2E", "2F"],
     "source": "photon"
   },
   "Jokatte": {
@@ -428,12 +380,7 @@
     "lat": 12.9597088,
     "lng": 74.8534759,
     "hexId": "88601120b7fffff",
-    "routes": [
-      "2C",
-      "2D",
-      "2E",
-      "2F"
-    ],
+    "routes": ["2C", "2D", "2E", "2F"],
     "source": "nominatim"
   },
   "Parkodi": {
@@ -441,9 +388,7 @@
     "lat": 12.9701314,
     "lng": 74.8724642,
     "hexId": "8860112e4dfffff",
-    "routes": [
-      "2D"
-    ],
+    "routes": ["2D"],
     "source": "google-web"
   },
   "Kankanady": {
@@ -538,10 +483,7 @@
     "lat": 12.9773631,
     "lng": 74.8547337,
     "hexId": "8860112e43fffff",
-    "routes": [
-      "2E",
-      "2F"
-    ],
+    "routes": ["2E", "2F"],
     "source": "google-web"
   },
   "Bajpe": {
@@ -549,18 +491,7 @@
     "lat": 12.8908317,
     "lng": 74.8588632,
     "hexId": "8860112763fffff",
-    "routes": [
-      "2E",
-      "2F",
-      "22",
-      "22A",
-      "47",
-      "47A",
-      "47B",
-      "47C",
-      "48",
-      "48A"
-    ],
+    "routes": ["2E", "2F", "22", "22A", "47", "47A", "47B", "47C", "48", "48A"],
     "source": "nominatim"
   },
   "Falnir": {
@@ -568,16 +499,7 @@
     "lat": 12.8711403,
     "lng": 74.849112,
     "hexId": "8860112755fffff",
-    "routes": [
-      "3",
-      "4",
-      "4A",
-      "4C",
-      "6B",
-      "11A",
-      "11B",
-      "14B"
-    ],
+    "routes": ["3", "4", "4A", "4C", "6B", "11A", "11B", "14B"],
     "source": "nominatim"
   },
   "Bendoorwell": {
@@ -718,13 +640,7 @@
     "lat": 12.9043343,
     "lng": 74.8928918,
     "hexId": "88601122b5fffff",
-    "routes": [
-      "3",
-      "3A",
-      "3B",
-      "12A",
-      "12B"
-    ],
+    "routes": ["3", "3A", "3B", "12A", "12B"],
     "source": "nominatim"
   },
   "Vamanjoor": {
@@ -732,16 +648,7 @@
     "lat": 12.9169819,
     "lng": 74.9005045,
     "hexId": "88601122a7fffff",
-    "routes": [
-      "3",
-      "3A",
-      "3B",
-      "3D",
-      "12A",
-      "12B",
-      "22",
-      "22A"
-    ],
+    "routes": ["3", "3A", "3B", "3D", "12A", "12B", "22", "22A"],
     "source": "nominatim"
   },
   "Moodushedde": {
@@ -749,11 +656,7 @@
     "lat": 12.9326206,
     "lng": 74.8966859,
     "hexId": "88601120c5fffff",
-    "routes": [
-      "3",
-      "3A",
-      "3B"
-    ],
+    "routes": ["3", "3A", "3B"],
     "source": "google-web"
   },
   "Mangaladevi": {
@@ -761,16 +664,7 @@
     "lat": 12.8492308,
     "lng": 74.8452609,
     "hexId": "8860112665fffff",
-    "routes": [
-      "3B",
-      "13E",
-      "14C",
-      "15",
-      "15A",
-      "15B",
-      "27",
-      "27A"
-    ],
+    "routes": ["3B", "13E", "14C", "15", "15A", "15B", "27", "27A"],
     "source": "nominatim"
   },
   "Bunts Hostel": {
@@ -778,16 +672,7 @@
     "lat": 12.8786515,
     "lng": 74.8460366,
     "hexId": "886011270bfffff",
-    "routes": [
-      "3D",
-      "6C",
-      "12A",
-      "12B",
-      "21",
-      "22",
-      "22A",
-      "48"
-    ],
+    "routes": ["3D", "6C", "12A", "12B", "21", "22", "22A", "48"],
     "source": "nominatim"
   },
   "Ulaibettu": {
@@ -795,9 +680,7 @@
     "lat": 12.9246383,
     "lng": 74.9285562,
     "hexId": "8860112055fffff",
-    "routes": [
-      "3D"
-    ],
+    "routes": ["3D"],
     "source": "google-web"
   },
   "Kulshekar Chowki": {
@@ -805,9 +688,7 @@
     "lat": 12.913539,
     "lng": 74.8349589,
     "hexId": "8860112549fffff",
-    "routes": [
-      "4"
-    ],
+    "routes": ["4"],
     "source": "photon"
   },
   "Nanthur": {
@@ -841,17 +722,7 @@
     "lat": 12.9638274,
     "lng": 74.9329371,
     "hexId": "8860112027fffff",
-    "routes": [
-      "4A",
-      "4C",
-      "12A",
-      "12B",
-      "21",
-      "22",
-      "22A",
-      "45C",
-      "45F"
-    ],
+    "routes": ["4A", "4C", "12A", "12B", "21", "22", "22A", "45C", "45F"],
     "source": "nominatim"
   },
   "Neermarga": {
@@ -859,11 +730,7 @@
     "lat": 12.8941047,
     "lng": 74.9094023,
     "hexId": "8860112285fffff",
-    "routes": [
-      "4A",
-      "4C",
-      "21"
-    ],
+    "routes": ["4A", "4C", "21"],
     "source": "nominatim"
   },
   "Merlapadavu": {
@@ -871,9 +738,7 @@
     "lat": 12.8788274,
     "lng": 74.9294333,
     "hexId": "8860112213fffff",
-    "routes": [
-      "4A"
-    ],
+    "routes": ["4A"],
     "source": "photon"
   },
   "Nandigudda": {
@@ -881,15 +746,7 @@
     "lat": 12.8543566,
     "lng": 74.8535005,
     "hexId": "88601135b7fffff",
-    "routes": [
-      "5",
-      "14C",
-      "15",
-      "15A",
-      "15B",
-      "27",
-      "27A"
-    ],
+    "routes": ["5", "14C", "15", "15A", "15B", "27", "27A"],
     "source": "nominatim"
   },
   "Marnamikatta": {
@@ -897,11 +754,7 @@
     "lat": 12.8527191,
     "lng": 74.8516075,
     "hexId": "88601135b7fffff",
-    "routes": [
-      "5",
-      "27",
-      "27A"
-    ],
+    "routes": ["5", "27", "27A"],
     "source": "nominatim"
   },
   "Morgan Gate": {
@@ -909,16 +762,7 @@
     "lat": 12.8456383,
     "lng": 74.8529483,
     "hexId": "88601135b3fffff",
-    "routes": [
-      "5",
-      "9A",
-      "14C",
-      "15",
-      "15A",
-      "15B",
-      "18",
-      "29"
-    ],
+    "routes": ["5", "9A", "14C", "15", "15A", "15B", "18", "29"],
     "source": "nominatim"
   },
   "Shaktinagar": {
@@ -926,11 +770,7 @@
     "lat": 12.897583,
     "lng": 74.8770716,
     "hexId": "88601122b3fffff",
-    "routes": [
-      "6A",
-      "6B",
-      "6C"
-    ],
+    "routes": ["6A", "6B", "6C"],
     "source": "photon"
   },
   "Alake": {
@@ -938,10 +778,7 @@
     "lat": 12.8736233,
     "lng": 74.833866,
     "hexId": "886011271dfffff",
-    "routes": [
-      "7",
-      "16A"
-    ],
+    "routes": ["7", "16A"],
     "source": "nominatim"
   },
   "Pandeshwar": {
@@ -949,11 +786,7 @@
     "lat": 12.8561814,
     "lng": 74.8369258,
     "hexId": "886011275bfffff",
-    "routes": [
-      "9A",
-      "18",
-      "29"
-    ],
+    "routes": ["9A", "18", "29"],
     "source": "nominatim"
   },
   "Jeppu": {
@@ -961,9 +794,7 @@
     "lat": 12.8487632,
     "lng": 74.848938,
     "hexId": "88601135b3fffff",
-    "routes": [
-      "9A"
-    ],
+    "routes": ["9A"],
     "source": "nominatim"
   },
   "Jeppupatna": {
@@ -971,9 +802,7 @@
     "lat": 12.846441,
     "lng": 74.8593153,
     "hexId": "88601135b1fffff",
-    "routes": [
-      "9A"
-    ],
+    "routes": ["9A"],
     "source": "google-web"
   },
   "Ekkur": {
@@ -981,10 +810,7 @@
     "lat": 12.8559486,
     "lng": 74.8699423,
     "hexId": "88601135a3fffff",
-    "routes": [
-      "9A",
-      "9B"
-    ],
+    "routes": ["9A", "9B"],
     "source": "google-web"
   },
   "Mugeru": {
@@ -992,10 +818,7 @@
     "lat": 12.8515135,
     "lng": 74.8633598,
     "hexId": "88601135b5fffff",
-    "routes": [
-      "9A",
-      "9B"
-    ],
+    "routes": ["9A", "9B"],
     "source": "google-web"
   },
   "Bajal": {
@@ -1003,10 +826,7 @@
     "lat": 12.8563655,
     "lng": 74.8769745,
     "hexId": "88601135a1fffff",
-    "routes": [
-      "9A",
-      "9B"
-    ],
+    "routes": ["9A", "9B"],
     "source": "nominatim"
   },
   "Bajal Pakkaladka": {
@@ -1014,10 +834,7 @@
     "lat": 12.8565595,
     "lng": 74.8753691,
     "hexId": "88601135a1fffff",
-    "routes": [
-      "9A",
-      "9B"
-    ],
+    "routes": ["9A", "9B"],
     "source": "photon"
   },
   "J.M. Road": {
@@ -1025,10 +842,7 @@
     "lat": 12.8948663,
     "lng": 74.8501211,
     "hexId": "8860112705fffff",
-    "routes": [
-      "9A",
-      "9B"
-    ],
+    "routes": ["9A", "9B"],
     "source": "nominatim"
   },
   "Pumpwell": {
@@ -1088,13 +902,7 @@
     "lat": 12.8699595,
     "lng": 74.8745171,
     "hexId": "886011274dfffff",
-    "routes": [
-      "10A",
-      "10B",
-      "11A",
-      "11B",
-      "23"
-    ],
+    "routes": ["10A", "10B", "11A", "11B", "23"],
     "source": "nominatim"
   },
   "Padil": {
@@ -1102,17 +910,7 @@
     "lat": 12.872159,
     "lng": 74.8867594,
     "hexId": "8860112299fffff",
-    "routes": [
-      "10A",
-      "10B",
-      "11A",
-      "11B",
-      "23",
-      "30",
-      "30A",
-      "30B",
-      "37"
-    ],
+    "routes": ["10A", "10B", "11A", "11B", "23", "30", "30A", "30B", "37"],
     "source": "nominatim"
   },
   "Kannurbettu": {
@@ -1120,13 +918,7 @@
     "lat": 12.8667218,
     "lng": 74.9067082,
     "hexId": "88601122ddfffff",
-    "routes": [
-      "10A",
-      "10B",
-      "11A",
-      "30A",
-      "30B"
-    ],
+    "routes": ["10A", "10B", "11A", "30A", "30B"],
     "source": "google-maps-web"
   },
   "Adyar": {
@@ -1134,12 +926,7 @@
     "lat": 12.8686235,
     "lng": 74.9292875,
     "hexId": "88601122cdfffff",
-    "routes": [
-      "10A",
-      "10B",
-      "30A",
-      "30B"
-    ],
+    "routes": ["10A", "10B", "30A", "30B"],
     "source": "nominatim"
   },
   "Adyar Launch Jetty": {
@@ -1147,11 +934,7 @@
     "lat": 12.872685899999999,
     "lng": 74.9341875,
     "hexId": "886011221bfffff",
-    "routes": [
-      "10A",
-      "10B",
-      "30B"
-    ],
+    "routes": ["10A", "10B", "30B"],
     "source": "google-web"
   },
   "Garodi": {
@@ -1159,11 +942,7 @@
     "lat": 12.8685187,
     "lng": 74.87032479999999,
     "hexId": "886011274dfffff",
-    "routes": [
-      "11A",
-      "11B",
-      "23"
-    ],
+    "routes": ["11A", "11B", "23"],
     "source": "google-web"
   },
   "Jalligudde": {
@@ -1171,9 +950,7 @@
     "lat": 12.8593922,
     "lng": 74.8887224,
     "hexId": "88601135adfffff",
-    "routes": [
-      "11B"
-    ],
+    "routes": ["11B"],
     "source": "google-web"
   },
   "Gurupura": {
@@ -1181,12 +958,7 @@
     "lat": 12.9394614,
     "lng": 74.8677104,
     "hexId": "8860112083fffff",
-    "routes": [
-      "12A",
-      "12B",
-      "22",
-      "22A"
-    ],
+    "routes": ["12A", "12B", "22", "22A"],
     "source": "nominatim"
   },
   "Addoor": {
@@ -1194,10 +966,7 @@
     "lat": 12.9253924,
     "lng": 74.9518991,
     "hexId": "8860112045fffff",
-    "routes": [
-      "12A",
-      "12B"
-    ],
+    "routes": ["12A", "12B"],
     "source": "google-web"
   },
   "Polali": {
@@ -1205,10 +974,7 @@
     "lat": 12.9449377,
     "lng": 74.9340823,
     "hexId": "8860112005fffff",
-    "routes": [
-      "12A",
-      "12B"
-    ],
+    "routes": ["12A", "12B"],
     "source": "nominatim"
   },
   "Kolthamajal": {
@@ -1216,9 +982,7 @@
     "lat": 12.939,
     "lng": 74.946,
     "hexId": "886011206bfffff",
-    "routes": [
-      "12B"
-    ],
+    "routes": ["12B"],
     "source": "web: route 12B between Addoor and Polali"
   },
   "Kottara": {
@@ -1226,9 +990,7 @@
     "lat": 12.9111902,
     "lng": 74.8357222,
     "hexId": "8860112549fffff",
-    "routes": [
-      "13A"
-    ],
+    "routes": ["13A"],
     "source": "nominatim"
   },
   "K.S. Rao Road": {
@@ -1296,11 +1058,7 @@
     "lat": 12.9803546,
     "lng": 74.8048329,
     "hexId": "8860112ec7fffff",
-    "routes": [
-      "13C",
-      "13D",
-      "13E"
-    ],
+    "routes": ["13C", "13D", "13E"],
     "source": "photon"
   },
   "Hudco Colony": {
@@ -1308,11 +1066,7 @@
     "lat": 12.8930027,
     "lng": 74.8524366,
     "hexId": "8860112705fffff",
-    "routes": [
-      "13C",
-      "13D",
-      "13E"
-    ],
+    "routes": ["13C", "13D", "13E"],
     "source": "photon"
   },
   "Govt. Womens Polytechnic": {
@@ -1320,11 +1074,7 @@
     "lat": 12.9256908,
     "lng": 74.8673063,
     "hexId": "88601120d7fffff",
-    "routes": [
-      "13C",
-      "13D",
-      "13E"
-    ],
+    "routes": ["13C", "13D", "13E"],
     "source": "photon"
   },
   "Govt. Quarters": {
@@ -1332,11 +1082,7 @@
     "lat": 12.8729472,
     "lng": 74.8473519,
     "hexId": "8860112755fffff",
-    "routes": [
-      "13C",
-      "13D",
-      "13E"
-    ],
+    "routes": ["13C", "13D", "13E"],
     "source": "photon"
   },
   "Bondel": {
@@ -1344,17 +1090,7 @@
     "lat": 12.9227451,
     "lng": 74.8696106,
     "hexId": "88601120d7fffff",
-    "routes": [
-      "13C",
-      "13D",
-      "13E",
-      "14A",
-      "14B",
-      "14C",
-      "19",
-      "48",
-      "48A"
-    ],
+    "routes": ["13C", "13D", "13E", "14A", "14B", "14C", "19", "48", "48A"],
     "source": "nominatim"
   },
   "Padangady": {
@@ -1362,12 +1098,7 @@
     "lat": 12.914,
     "lng": 74.868,
     "hexId": "88601120d1fffff",
-    "routes": [
-      "13D",
-      "14A",
-      "14B",
-      "14C"
-    ],
+    "routes": ["13D", "14A", "14B", "14C"],
     "source": "web: Padavinangady/Padangady bus stop area"
   },
   "Pacchanady Beggari Colony": {
@@ -1375,9 +1106,7 @@
     "lat": 12.9232584,
     "lng": 74.8764933,
     "hexId": "88601120d5fffff",
-    "routes": [
-      "13D"
-    ],
+    "routes": ["13D"],
     "source": "google-maps-web"
   },
   "Akashavani": {
@@ -1385,14 +1114,7 @@
     "lat": 12.8893739,
     "lng": 74.8541643,
     "hexId": "886011270dfffff",
-    "routes": [
-      "14A",
-      "14B",
-      "14C",
-      "15",
-      "15A",
-      "15B"
-    ],
+    "routes": ["14A", "14B", "14C", "15", "15A", "15B"],
     "source": "google-web"
   },
   "KPT": {
@@ -1400,13 +1122,7 @@
     "lat": 12.8918834,
     "lng": 74.853987,
     "hexId": "8860112705fffff",
-    "routes": [
-      "14A",
-      "14B",
-      "14C",
-      "19",
-      "48"
-    ],
+    "routes": ["14A", "14B", "14C", "19", "48"],
     "source": "nominatim"
   },
   "Yeyyadi": {
@@ -1414,14 +1130,7 @@
     "lat": 12.8979468,
     "lng": 74.861564,
     "hexId": "8860112767fffff",
-    "routes": [
-      "14A",
-      "14B",
-      "14C",
-      "19",
-      "48",
-      "48A"
-    ],
+    "routes": ["14A", "14B", "14C", "19", "48", "48A"],
     "source": "nominatim"
   },
   "Konchadi": {
@@ -1448,11 +1157,7 @@
     "lat": 12.860548,
     "lng": 74.8480626,
     "hexId": "886011275dfffff",
-    "routes": [
-      "14C",
-      "27",
-      "27A"
-    ],
+    "routes": ["14C", "27", "27A"],
     "source": "nominatim"
   },
   "Yemmekere": {
@@ -1460,10 +1165,7 @@
     "lat": 12.8499951,
     "lng": 74.8411897,
     "hexId": "8860112665fffff",
-    "routes": [
-      "14C",
-      "29"
-    ],
+    "routes": ["14C", "29"],
     "source": "nominatim"
   },
   "Kadri Market": {
@@ -1471,11 +1173,7 @@
     "lat": 12.8897288,
     "lng": 74.8501424,
     "hexId": "8860112705fffff",
-    "routes": [
-      "15",
-      "15A",
-      "15B"
-    ],
+    "routes": ["15", "15A", "15B"],
     "source": "photon"
   },
   "Bejai": {
@@ -1483,13 +1181,7 @@
     "lat": 12.8915786,
     "lng": 74.8414688,
     "hexId": "8860112707fffff",
-    "routes": [
-      "15",
-      "15A",
-      "15B",
-      "19",
-      "48A"
-    ],
+    "routes": ["15", "15A", "15B", "19", "48A"],
     "source": "nominatim"
   },
   "KSRTC Bus Stand": {
@@ -1584,10 +1276,7 @@
     "lat": 13.032259999999999,
     "lng": 74.79875109999999,
     "hexId": "8860112c11fffff",
-    "routes": [
-      "15B",
-      "41A"
-    ],
+    "routes": ["15B", "41A"],
     "source": "google-web"
   },
   "Mission Street": {
@@ -1595,9 +1284,7 @@
     "lat": 12.8958004,
     "lng": 74.8735025,
     "hexId": "886011276dfffff",
-    "routes": [
-      "16"
-    ],
+    "routes": ["16"],
     "source": "photon"
   },
   "Azizzudin Road": {
@@ -1605,9 +1292,7 @@
     "lat": 12.8634037,
     "lng": 74.8432387,
     "hexId": "8860112751fffff",
-    "routes": [
-      "16"
-    ],
+    "routes": ["16"],
     "source": "photon"
   },
   "Kandathpalli": {
@@ -1615,9 +1300,7 @@
     "lat": 12.8702259,
     "lng": 74.83214389999999,
     "hexId": "8860112719fffff",
-    "routes": [
-      "16"
-    ],
+    "routes": ["16"],
     "source": "google-web"
   },
   "Mandi": {
@@ -1625,9 +1308,7 @@
     "lat": 12.9226824,
     "lng": 74.8468776,
     "hexId": "886011209bfffff",
-    "routes": [
-      "16"
-    ],
+    "routes": ["16"],
     "source": "photon"
   },
   "Gokarnath Temple": {
@@ -1635,9 +1316,7 @@
     "lat": 12.8759247,
     "lng": 74.8313832,
     "hexId": "886011271dfffff",
-    "routes": [
-      "16"
-    ],
+    "routes": ["16"],
     "source": "photon"
   },
   "Kudroli": {
@@ -1645,10 +1324,7 @@
     "lat": 12.8765518,
     "lng": 74.8302397,
     "hexId": "886011271dfffff",
-    "routes": [
-      "16",
-      "16A"
-    ],
+    "routes": ["16", "16A"],
     "source": "nominatim"
   },
   "Bokkapatna": {
@@ -1656,10 +1332,7 @@
     "lat": 12.8790089,
     "lng": 74.827776,
     "hexId": "8860112711fffff",
-    "routes": [
-      "16",
-      "16A"
-    ],
+    "routes": ["16", "16A"],
     "source": "nominatim"
   },
   "Boloor": {
@@ -1667,10 +1340,7 @@
     "lat": 12.8866121,
     "lng": 74.8247716,
     "hexId": "8860112717fffff",
-    "routes": [
-      "16",
-      "16A"
-    ],
+    "routes": ["16", "16A"],
     "source": "nominatim"
   },
   "Sulthan Battery": {
@@ -1678,10 +1348,7 @@
     "lat": 12.8897236,
     "lng": 74.8215995,
     "hexId": "886011246dfffff",
-    "routes": [
-      "16",
-      "16A"
-    ],
+    "routes": ["16", "16A"],
     "source": "nominatim"
   },
   "PVS": {
@@ -1807,16 +1474,7 @@
     "lat": 12.8924292,
     "lng": 74.839251,
     "hexId": "8860112707fffff",
-    "routes": [
-      "17",
-      "17A",
-      "17B",
-      "33",
-      "47",
-      "47A",
-      "47B",
-      "47C"
-    ],
+    "routes": ["17", "17A", "17B", "33", "47", "47A", "47B", "47C"],
     "source": "google-web"
   },
   "Balebail": {
@@ -1824,16 +1482,7 @@
     "lat": 12.8971226,
     "lng": 74.8502934,
     "hexId": "8860112705fffff",
-    "routes": [
-      "17",
-      "17A",
-      "17B",
-      "33",
-      "47",
-      "47A",
-      "47B",
-      "47C"
-    ],
+    "routes": ["17", "17A", "17B", "33", "47", "47A", "47B", "47C"],
     "source": "google-web"
   },
   "Kottara Cross": {
@@ -1841,16 +1490,7 @@
     "lat": 12.9078642,
     "lng": 74.8377187,
     "hexId": "8860112735fffff",
-    "routes": [
-      "17",
-      "17A",
-      "17B",
-      "33",
-      "47",
-      "47A",
-      "47B",
-      "47C"
-    ],
+    "routes": ["17", "17A", "17B", "33", "47", "47A", "47B", "47C"],
     "source": "photon"
   },
   "Kuntikana": {
@@ -1858,16 +1498,7 @@
     "lat": 12.8977094,
     "lng": 74.8437064,
     "hexId": "886011272bfffff",
-    "routes": [
-      "17",
-      "17A",
-      "17B",
-      "33",
-      "47",
-      "47A",
-      "47B",
-      "47C"
-    ],
+    "routes": ["17", "17A", "17B", "33", "47", "47A", "47B", "47C"],
     "source": "photon"
   },
   "Mullakadu": {
@@ -1875,11 +1506,7 @@
     "lat": 12.913043,
     "lng": 74.8537216,
     "hexId": "8860112725fffff",
-    "routes": [
-      "17",
-      "17A",
-      "17B"
-    ],
+    "routes": ["17", "17A", "17B"],
     "source": "google-web"
   },
   "Maravoor": {
@@ -1887,17 +1514,7 @@
     "lat": 12.9410492,
     "lng": 74.8660801,
     "hexId": "88601120b9fffff",
-    "routes": [
-      "17",
-      "17A",
-      "17B",
-      "47",
-      "47A",
-      "47B",
-      "47C",
-      "48",
-      "48A"
-    ],
+    "routes": ["17", "17A", "17B", "47", "47A", "47B", "47C", "48", "48A"],
     "source": "google-web"
   },
   "Hoige Bazar": {
@@ -1905,9 +1522,7 @@
     "lat": 12.8682333,
     "lng": 74.840128,
     "hexId": "8860112757fffff",
-    "routes": [
-      "18"
-    ],
+    "routes": ["18"],
     "source": "photon"
   },
   "Bolar": {
@@ -1915,10 +1530,7 @@
     "lat": 12.8468042,
     "lng": 74.8430182,
     "hexId": "8860112665fffff",
-    "routes": [
-      "18",
-      "29"
-    ],
+    "routes": ["18", "29"],
     "source": "nominatim"
   },
   "Jeppu Market": {
@@ -1926,10 +1538,7 @@
     "lat": 12.8466264,
     "lng": 74.8555207,
     "hexId": "88601135b1fffff",
-    "routes": [
-      "18",
-      "29"
-    ],
+    "routes": ["18", "29"],
     "source": "photon"
   },
   "Hampankatta": {
@@ -1937,10 +1546,7 @@
     "lat": 12.8691203,
     "lng": 74.843432,
     "hexId": "8860112755fffff",
-    "routes": [
-      "19",
-      "48A"
-    ],
+    "routes": ["19", "48A"],
     "source": "nominatim"
   },
   "Padavinangadi": {
@@ -1948,9 +1554,7 @@
     "lat": 12.914273,
     "lng": 74.867464,
     "hexId": "88601120d1fffff",
-    "routes": [
-      "19"
-    ],
+    "routes": ["19"],
     "source": "google-web"
   },
   "Pacchanady": {
@@ -1958,9 +1562,7 @@
     "lat": 12.9232584,
     "lng": 74.87649329999999,
     "hexId": "88601120d5fffff",
-    "routes": [
-      "19"
-    ],
+    "routes": ["19"],
     "source": "google-web"
   },
   "Bajpe Aerodrome": {
@@ -1968,11 +1570,7 @@
     "lat": 12.9546178,
     "lng": 74.8847182,
     "hexId": "88601120a9fffff",
-    "routes": [
-      "22A",
-      "47B",
-      "47C"
-    ],
+    "routes": ["22A", "47B", "47C"],
     "source": "nominatim"
   },
   "Faisalnagar": {
@@ -1980,9 +1578,7 @@
     "lat": 12.8618753,
     "lng": 74.8953,
     "hexId": "88601122d1fffff",
-    "routes": [
-      "23"
-    ],
+    "routes": ["23"],
     "source": "google-web"
   },
   "Mulihitlu": {
@@ -1990,9 +1586,7 @@
     "lat": 12.8453185,
     "lng": 74.8471599,
     "hexId": "88601135b3fffff",
-    "routes": [
-      "27A"
-    ],
+    "routes": ["27A"],
     "source": "nominatim"
   },
   "Maroli": {
@@ -2000,12 +1594,7 @@
     "lat": 12.8752108,
     "lng": 74.8781208,
     "hexId": "8860112293fffff",
-    "routes": [
-      "30",
-      "30A",
-      "30B",
-      "37"
-    ],
+    "routes": ["30", "30A", "30B", "37"],
     "source": "nominatim"
   },
   "Canara College": {
@@ -2013,10 +1602,7 @@
     "lat": 12.8788605,
     "lng": 74.8417948,
     "hexId": "886011270bfffff",
-    "routes": [
-      "31",
-      "31A"
-    ],
+    "routes": ["31", "31A"],
     "source": "nominatim"
   },
   "Urva Market": {
@@ -2024,11 +1610,7 @@
     "lat": 12.9004746,
     "lng": 74.8360437,
     "hexId": "886011273dfffff",
-    "routes": [
-      "31",
-      "31A",
-      "31B"
-    ],
+    "routes": ["31", "31A", "31B"],
     "source": "nominatim"
   },
   "Shediguri": {
@@ -2036,9 +1618,7 @@
     "lat": 12.9002897,
     "lng": 74.8258618,
     "hexId": "8860112733fffff",
-    "routes": [
-      "31"
-    ],
+    "routes": ["31"],
     "source": "google-web"
   },
   "Dombel": {
@@ -2046,9 +1626,7 @@
     "lat": 12.903011,
     "lng": 74.8232353,
     "hexId": "8860112733fffff",
-    "routes": [
-      "31B"
-    ],
+    "routes": ["31B"],
     "source": "nominatim"
   },
   "Derebail": {
@@ -2056,9 +1634,7 @@
     "lat": 12.9082864,
     "lng": 74.8423615,
     "hexId": "8860112723fffff",
-    "routes": [
-      "33"
-    ],
+    "routes": ["33"],
     "source": "nominatim"
   },
   "Akashbhavan": {
@@ -2066,9 +1642,7 @@
     "lat": 12.9133951,
     "lng": 74.844666,
     "hexId": "8860112727fffff",
-    "routes": [
-      "33"
-    ],
+    "routes": ["33"],
     "source": "photon"
   },
   "Thokkottu": {
@@ -2096,11 +1670,7 @@
     "lat": 12.7929,
     "lng": 74.8722,
     "hexId": "88601134edfffff",
-    "routes": [
-      "42",
-      "43",
-      "44B"
-    ],
+    "routes": ["42", "43", "44B"],
     "source": "web: mapcarta Kotekara"
   },
   "Beeri": {
@@ -2108,11 +1678,7 @@
     "lat": 12.7867113,
     "lng": 74.8601698,
     "hexId": "88601134e3fffff",
-    "routes": [
-      "42",
-      "43",
-      "54"
-    ],
+    "routes": ["42", "43", "54"],
     "source": "photon"
   },
   "Talapady": {
@@ -2120,10 +1686,7 @@
     "lat": 12.7673913,
     "lng": 74.8697907,
     "hexId": "88601134cdfffff",
-    "routes": [
-      "42",
-      "43"
-    ],
+    "routes": ["42", "43"],
     "source": "nominatim"
   },
   "Kinya": {
@@ -2131,9 +1694,7 @@
     "lat": 12.778341,
     "lng": 74.8889552,
     "hexId": "886011341dfffff",
-    "routes": [
-      "43"
-    ],
+    "routes": ["43"],
     "source": "google-web"
   },
   "Ullal": {
@@ -2141,11 +1702,7 @@
     "lat": 12.7923655,
     "lng": 74.8548862,
     "hexId": "88601134e3fffff",
-    "routes": [
-      "44A",
-      "44C",
-      "44D"
-    ],
+    "routes": ["44A", "44C", "44D"],
     "source": "nominatim"
   },
   "Someshwar": {
@@ -2153,9 +1710,7 @@
     "lat": 12.8050661,
     "lng": 74.8688806,
     "hexId": "88601135dbfffff",
-    "routes": [
-      "44A"
-    ],
+    "routes": ["44A"],
     "source": "google-web"
   },
   "Eliaradavu": {
@@ -2163,9 +1718,7 @@
     "lat": 12.8376255,
     "lng": 74.9079121,
     "hexId": "8860113517fffff",
-    "routes": [
-      "44B"
-    ],
+    "routes": ["44B"],
     "source": "google-maps-web"
   },
   "Ullal Launch Jetty": {
@@ -2173,9 +1726,7 @@
     "lat": 12.835653,
     "lng": 74.8326191,
     "hexId": "886011266bfffff",
-    "routes": [
-      "44C"
-    ],
+    "routes": ["44C"],
     "source": "google-maps-web"
   },
   "Kotepura": {
@@ -2183,9 +1734,7 @@
     "lat": 12.8208952,
     "lng": 74.8405206,
     "hexId": "886011264dfffff",
-    "routes": [
-      "44D"
-    ],
+    "routes": ["44D"],
     "source": "google-web"
   },
   "Kottara Chowki": {
@@ -2250,11 +1799,7 @@
     "lat": 12.9967761,
     "lng": 74.8059738,
     "hexId": "8860112ee3fffff",
-    "routes": [
-      "45A",
-      "45B",
-      "53A"
-    ],
+    "routes": ["45A", "45B", "53A"],
     "source": "nominatim"
   },
   "Mangalpete": {
@@ -2262,11 +1807,7 @@
     "lat": 12.9937922,
     "lng": 74.8389932,
     "hexId": "8860112e07fffff",
-    "routes": [
-      "45C",
-      "45D",
-      "45E"
-    ],
+    "routes": ["45C", "45D", "45E"],
     "source": "photon"
   },
   "MRPL": {
@@ -2274,10 +1815,7 @@
     "lat": 12.8900639,
     "lng": 74.8577442,
     "hexId": "8860112763fffff",
-    "routes": [
-      "45D",
-      "45E"
-    ],
+    "routes": ["45D", "45E"],
     "source": "nominatim"
   },
   "Kuthethur": {
@@ -2285,9 +1823,7 @@
     "lat": 13.0133956,
     "lng": 74.8506894,
     "hexId": "8860112e21fffff",
-    "routes": [
-      "45D"
-    ],
+    "routes": ["45D"],
     "source": "google-web"
   },
   "Kaithakurneri": {
@@ -2295,9 +1831,7 @@
     "lat": 13.0003351,
     "lng": 74.8552414,
     "hexId": "8860112e29fffff",
-    "routes": [
-      "45E"
-    ],
+    "routes": ["45E"],
     "source": "google-web"
   },
   "Mason Road": {
@@ -2305,9 +1839,7 @@
     "lat": 12.8634037,
     "lng": 74.8432387,
     "hexId": "8860112751fffff",
-    "routes": [
-      "45G"
-    ],
+    "routes": ["45G"],
     "source": "photon"
   },
   "Janatha Colony": {
@@ -2315,9 +1847,7 @@
     "lat": 12.8724668,
     "lng": 74.8425238,
     "hexId": "8860112755fffff",
-    "routes": [
-      "45G"
-    ],
+    "routes": ["45G"],
     "source": "photon"
   },
   "Madhyapadavu": {
@@ -2325,9 +1855,7 @@
     "lat": 12.885902399999999,
     "lng": 74.8663771,
     "hexId": "886011276bfffff",
-    "routes": [
-      "45H"
-    ],
+    "routes": ["45H"],
     "source": "google-web"
   },
   "Bhatrakere": {
@@ -2335,9 +1863,7 @@
     "lat": 12.9961008,
     "lng": 74.8865088,
     "hexId": "88601121bbfffff",
-    "routes": [
-      "47C"
-    ],
+    "routes": ["47C"],
     "source": "nominatim"
   },
   "Kattalsara": {
@@ -2345,9 +1871,7 @@
     "lat": 13.003039,
     "lng": 74.8998871,
     "hexId": "88601121bdfffff",
-    "routes": [
-      "47C"
-    ],
+    "routes": ["47C"],
     "source": "google-maps-web"
   },
   "Bejai Church": {
@@ -2355,9 +1879,7 @@
     "lat": 12.8840049,
     "lng": 74.846583,
     "hexId": "8860112701fffff",
-    "routes": [
-      "48A"
-    ],
+    "routes": ["48A"],
     "source": "nominatim"
   },
   "Deralakatte": {
@@ -2365,12 +1887,7 @@
     "lat": 12.8087749,
     "lng": 74.8937422,
     "hexId": "88601135c9fffff",
-    "routes": [
-      "51",
-      "51A",
-      "54A",
-      "55"
-    ],
+    "routes": ["51", "51A", "54A", "55"],
     "source": "google-web"
   },
   "Mangalore University": {
@@ -2378,10 +1895,7 @@
     "lat": 12.8650149,
     "lng": 74.8410816,
     "hexId": "8860112751fffff",
-    "routes": [
-      "51",
-      "51A"
-    ],
+    "routes": ["51", "51A"],
     "source": "nominatim"
   },
   "Konaje": {
@@ -2389,11 +1903,7 @@
     "lat": 12.817115,
     "lng": 74.921277,
     "hexId": "8860113557fffff",
-    "routes": [
-      "51",
-      "51A",
-      "55"
-    ],
+    "routes": ["51", "51A", "55"],
     "source": "google-web"
   },
   "Inoli": {
@@ -2401,9 +1911,7 @@
     "lat": 12.8638558,
     "lng": 74.9518669,
     "hexId": "8860112253fffff",
-    "routes": [
-      "51A"
-    ],
+    "routes": ["51A"],
     "source": "google-web"
   },
   "Soorinje": {
@@ -2411,10 +1919,7 @@
     "lat": 13.0243211,
     "lng": 74.8392103,
     "hexId": "8860112c4dfffff",
-    "routes": [
-      "53",
-      "53A"
-    ],
+    "routes": ["53", "53A"],
     "source": "nominatim"
   },
   "Tibar": {
@@ -2422,10 +1927,7 @@
     "lat": 13.0335192,
     "lng": 74.8483032,
     "hexId": "8860112f13fffff",
-    "routes": [
-      "53",
-      "53A"
-    ],
+    "routes": ["53", "53A"],
     "source": "google-maps-web"
   },
   "Maddur": {
@@ -2433,9 +1935,7 @@
     "lat": 12.8701609,
     "lng": 74.8777881,
     "hexId": "886011229bfffff",
-    "routes": [
-      "54"
-    ],
+    "routes": ["54"],
     "source": "google-web"
   },
   "Natekal": {
@@ -2443,11 +1943,7 @@
     "lat": 12.8020234,
     "lng": 74.9037226,
     "hexId": "8860113421fffff",
-    "routes": [
-      "54",
-      "54A",
-      "55"
-    ],
+    "routes": ["54", "54A", "55"],
     "source": "photon"
   },
   "Manjanady": {
@@ -2455,10 +1951,7 @@
     "lat": 12.794577,
     "lng": 74.9038769,
     "hexId": "886011342bfffff",
-    "routes": [
-      "54",
-      "54A"
-    ],
+    "routes": ["54", "54A"],
     "source": "google-web"
   },
   "Thaudugoli": {
@@ -2466,10 +1959,7 @@
     "lat": 12.7774959,
     "lng": 74.9278073,
     "hexId": "8860113713fffff",
-    "routes": [
-      "54",
-      "54A"
-    ],
+    "routes": ["54", "54A"],
     "source": "google-web"
   },
   "Kuthar": {
@@ -2477,9 +1967,7 @@
     "lat": 12.8226105,
     "lng": 74.8796926,
     "hexId": "8860113589fffff",
-    "routes": [
-      "55"
-    ],
+    "routes": ["55"],
     "source": "google-web"
   },
   "Fajir": {
@@ -2487,9 +1975,7 @@
     "lat": 12.8449197,
     "lng": 74.9429656,
     "hexId": "8860113563fffff",
-    "routes": [
-      "55"
-    ],
+    "routes": ["55"],
     "source": "google-web"
   },
   "Harekal": {
@@ -2497,9 +1983,7 @@
     "lat": 12.8509674,
     "lng": 74.9173682,
     "hexId": "8860113531fffff",
-    "routes": [
-      "55"
-    ],
+    "routes": ["55"],
     "source": "google-web"
   },
   "Pavoor": {
@@ -2507,9 +1991,7 @@
     "lat": 12.8505301,
     "lng": 74.9391792,
     "hexId": "8860113529fffff",
-    "routes": [
-      "55"
-    ],
+    "routes": ["55"],
     "source": "google-web"
   },
   "Chitrapur": {
@@ -2517,9 +1999,7 @@
     "lat": 12.9510946,
     "lng": 74.8012858,
     "hexId": "8860112531fffff",
-    "routes": [
-      "59"
-    ],
+    "routes": ["59"],
     "source": "photon"
   },
   "Hosabettu": {
@@ -2527,9 +2007,7 @@
     "lat": 12.9675524,
     "lng": 74.798009,
     "hexId": "8860112ecbfffff",
-    "routes": [
-      "59"
-    ],
+    "routes": ["59"],
     "source": "nominatim"
   }
 }

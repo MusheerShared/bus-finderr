@@ -45,6 +45,9 @@ export interface Itinerary {
   legs: Leg[];
   totalMins: number;
   transfers: number;
+  /** Straight-line estimate of the walk at each end (for analytics). */
+  walkStartMeters: number;
+  walkEndMeters: number;
 }
 
 type StopDb = Record<string, BusStopRecord>;
@@ -146,11 +149,14 @@ function assemble(
 
   const moving = legs.reduce((sum, leg) => sum + leg.mins, 0);
   const waiting = FIRST_WAIT_MINS + (busLegs.length - 1) * TRANSFER_WAIT_MINS;
+  const walkLegs = legs.filter((leg): leg is WalkLeg => leg.kind === "walk");
   return {
     id,
     legs,
     totalMins: moving + waiting,
     transfers: busLegs.length - 1,
+    walkStartMeters: walkLegs[0]?.meters ?? 0,
+    walkEndMeters: walkLegs[walkLegs.length - 1]?.meters ?? 0,
   };
 }
 
