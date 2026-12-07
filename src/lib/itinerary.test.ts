@@ -1,9 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type {
-  BusStopRecord,
-  DirectRouteOption,
-} from "../../../src/lib/busRouteSearch";
+import type { BusStopRecord, DirectRouteOption } from "@/lib/busRouteSearch";
 import { buildItineraries, type LatLng } from "./itinerary";
 
 const stopDb: Record<string, BusStopRecord> = {

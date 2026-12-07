@@ -11,7 +11,7 @@ import {
   routes,
   stops,
 } from "@/db/schema";
-import type { BusRoute, BusStopRecord } from "../../../src/lib/busRouteSearch";
+import type { BusRoute, BusStopRecord } from "@/lib/busRouteSearch";
 
 function naturalCompare(a: string, b: string): number {
   const am = /^(\d+)(.*)$/.exec(a);
