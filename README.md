@@ -172,3 +172,5 @@ Useful scripts:
 - `bun run test`, `bun run lint`, `bun run build` — checks.
 
 See `docs/api.md` for every public/admin endpoint.
+
+Maintained by MusheerShared (musheershared@gmail.com).
