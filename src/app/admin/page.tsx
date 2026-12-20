@@ -46,6 +46,15 @@ export default function AdminOverview() {
   const routes = useAdminJson<{
     routes: Array<{ routeNo: string; views: number; selections: number }>;
   }>(`/api/admin/top-routes${query}`);
+  const recent = useAdminJson<{
+    searches: Array<{
+      id: string;
+      createdAt: string;
+      destLabel: string;
+      status: string;
+      isDemo: boolean;
+    }>;
+  }>(`/api/admin/recent-searches${query}&limit=10`);
 
   return (
     <div className="space-y-6">
@@ -139,6 +148,28 @@ export default function AdminOverview() {
               </ol>
             </section>
           </div>
+          <section className="rounded-xl border border-line bg-surface p-4">
+            <h2 className="mb-2 font-display text-lg font-bold">
+              Latest searches
+            </h2>
+            <ul className="space-y-1 text-sm">
+              {recent.data?.searches.map((search) => (
+                <li key={search.id} className="flex justify-between gap-2">
+                  <span>
+                    {new Date(search.createdAt).toLocaleString("en-IN")} ·{" "}
+                    {search.destLabel}
+                  </span>
+                  <span className="text-muted-ink">
+                    {search.status}
+                    {search.isDemo ? " · demo" : ""}
+                  </span>
+                </li>
+              ))}
+              {recent.data?.searches.length === 0 && (
+                <li className="text-muted-ink">No searches yet.</li>
+              )}
+            </ul>
+          </section>
         </>
       )}
     </div>

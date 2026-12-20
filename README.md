@@ -148,3 +148,27 @@ npx tsc -p .
 - `routes.json` lists stops in route order; reverse-direction rides are reported with `direction: "reverse"` and may not reflect actual return service.
 - Public geocoders have rate limits. The builder throttles to 1 request/second; avoid running multiple builds concurrently.
 - This is a prototype, not an official KSRTC/Smart City data source.
+
+## Run locally (app + database)
+
+```powershell
+cp .env.example .env
+bun install
+bun run db:up
+bun run db:migrate
+bun run db:seed
+bun run db:demo-events
+bun run dev
+```
+
+Public app: `http://localhost:3000` · Admin dashboard: `http://localhost:3000/admin`.
+There is no admin login in this demo — do not expose `/admin` publicly without adding auth.
+
+Useful scripts:
+
+- `bun run db:refresh-stats` — rebuild analytics rollups from raw events.
+- `bun run db:demo-events` — insert 3,000 flagged demo searches (idempotent) and refresh rollups.
+- `bun run db:demo-events:clear` — remove demo rows (re-run `db:refresh-stats` after).
+- `bun run test`, `bun run lint`, `bun run build` — checks.
+
+See `docs/api.md` for every public/admin endpoint.

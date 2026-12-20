@@ -8,6 +8,7 @@ export const metadata: Metadata = {
 
 const links = [
   ["/admin", "Overview"],
+  ["/admin/searches", "User searches"],
   ["/admin/places", "Places"],
   ["/admin/routes", "Routes"],
   ["/admin/map", "Map"],

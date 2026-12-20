@@ -48,8 +48,8 @@ Key design choice: **there is no backend**. All bus data is static JSON bundled 
 | Map | Leaflet + `react-leaflet` | Free, no API key, works with OSM tiles |
 | Base map tiles | OpenStreetMap standard tiles | Free for light use (see limits in §11) |
 | Spatial index | [H3](https://h3geo.org) via `h3-js`, **resolution 8** | Fast "which stops are near this point" without scanning every stop |
-| Geocoding (runtime) | Nominatim by default, Google Geocoding API if a key is set | Turn "town hall mangalore" into coordinates |
-| Road geometry | OSRM public demo server | Draw bus lines along real roads |
+| Geocoding (runtime) | OpenRouteService Pelias via `/api/nav/geocode` first, then Nominatim / Google | Turn "town hall mangalore" into coordinates |
+| Road geometry | OpenRouteService `driving-car` via `/api/nav/drive` (fallback: straight lines) | Draw bus lines along real roads |
 | Data build | Plain Node `.mjs` scripts | No build framework needed; run when data changes |
 
 ---
@@ -438,7 +438,7 @@ Integrating it means replacing the flat 6 min wait / 2.5 min per stop in `itiner
 
 ## 12. Hardening and roadmap (suggested order)
 
-1. Run the audit, fix every flagged stop, and add a CI step that fails if `audit-stops.mjs` reports anything.
+1. Run the audit, fix every s flagged stop, and add a CI step that fails if `audit-stops.mjs` reports anything.
 2. Add stable stop IDs and a spell-check step that detects near-duplicate stop names across routes.
 3. Replace the flat estimates with `eta.ts` and show time ranges.
 4. Self-host OSRM (or use OpenRouteService) with a real **foot** profile for walking legs; use a proper tile provider.
@@ -463,3 +463,79 @@ Integrating it means replacing the flat 6 min wait / 2.5 min per stop in `itiner
 **Switch to Google geocoding in the UI.** Set `NEXT_PUBLIC_GOOGLE_MAPS_KEY` in `.env.local`, enable the Geocoding API, restrict the key to your domain, restart the dev server.
 
 **Debug a weird route line.** Open the browser console and look for `Bus <n>: stop coordinates look wrong for [...]` warnings, then check the amber note on the result card and run the audit.
+
+---
+
+## 14. Database-backed architecture (current)
+
+The source of truth is now PostgreSQL; the bundled JSON is an offline fallback.
+
+### 14.1 ER diagram
+
+```mermaid
+erDiagram
+    STOPS ||--o{ ROUTE_STOPS : "appears in"
+    ROUTES ||--o{ ROUTE_STOPS : "ordered by seq"
+    STOPS ||--o{ HEX_STOP_COVERAGE : "covered by"
+    HEX_CELLS ||--o{ HEX_STOP_COVERAGE : "contains"
+    SESSIONS ||--o{ SEARCH_EVENTS : "anonymous"
+    SEARCH_EVENTS ||--o{ ITINERARY_EVENTS : "search"
+    SESSIONS ||--o{ ITINERARY_EVENTS : "anonymous"
+    SESSIONS ||--o{ CLIENT_EVENTS : "anonymous"
+    SEARCH_EVENTS }o--o| STOPS : "nearest stop"
+    STOPS ||--o{ HEX_STOP_COVERAGE : "coverage"
+
+    STOPS { int id PK, text name UK, float lat, float lng, text hex_id }
+    ROUTES { int id PK, text route_no UK, int peak_headway_min }
+    ROUTE_STOPS { int route_id PK, int seq PK, int stop_id }
+    HEX_CELLS { text hex_id PK, int resolution, float center_lat }
+    HEX_STOP_COVERAGE { text hex_id PK, int stop_id PK, bool is_own }
+    SEARCH_EVENTS { uuid id PK, uuid session_id, text dest_hex_id, text dest_label_norm }
+    ITINERARY_EVENTS { uuid id PK, text array route_nos, int board_stop_id }
+    PROPOSALS { uuid id PK, text type, text status, jsonb evidence }
+```
+
+### 14.2 Event flow
+
+```
+Browser (anonymous session cookie)
+  → POST /api/events → sanitise (round coords, H3, normalise label)
+  → search_events / itinerary_events / client_events
+  → POST /api/admin/refresh-stats (or cron) → rollup tables
+  → /api/admin/* dashboard endpoints → recharts + Leaflet
+  → /api/admin/recent-searches → anonymous "User searches" table
+```
+
+The public search uses `GET /api/bus-data` with `setBusData()`; if it fails, the client falls back
+to bundled JSON. `buildItineraries()` enriches results with `walkStartMeters` / `walkEndMeters`.
+
+### 14.3 Privacy
+
+- No precise coordinates, IP, name or device id are stored. Coordinates are rounded to 3 decimals
+  and H3 res-8 cells are stored instead.
+- `mb_session` is a random UUID cookie (`SameSite=Lax`, 30 days), optionally hashed with `ANALYTICS_SALT`.
+- Do Not Track and a local opt-out disable collection; raw events are deleted after 12 months.
+
+### 14.4 Roles
+
+There are **no roles or login in this demo** — all `/api/admin/*` endpoints are open. The schema
+includes `user_role (viewer|editor|admin)` on `users` for a future Auth.js setup.
+
+### 14.5 Publishing workflow
+
+1. Editors change stops/routes via `/api/admin/*`; each write inserts an `audit_log` row.
+2. `POST /api/admin/publish?dryRun=true` previews the version bump.
+3. `POST /api/admin/publish` increments `data_versions` and calls `revalidateTag("bus-data")`.
+4. The browser refetches `/api/bus-data` and calls `setBusData()` with the new version.
+
+### 14.6 Demo data
+
+`bun run db:demo-events` inserts 3,000 synthetic searches over 30 days (`is_demo = true`, fixed
+demo session ids), refreshes rollups, and is idempotent. `bun run db:demo-events:clear` deletes
+the demo rows. The dashboard labels demo rows so they are never mistaken for real traffic.
+
+### 14.7 Not yet implemented
+
+- ORS is exposed through `/api/nav/*` but the UI still draws straight segments (OSRM-style fallback).
+- Precompute scripts `build-route-geometry` and `build-stop-isochrones` are planned, not written.
+- The admin heatmap shows cell centres; full H3 polygon rendering and the public isochrone toggle are pending.

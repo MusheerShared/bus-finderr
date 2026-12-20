@@ -36,6 +36,7 @@ Common query params: `from`, `to` (ISO dates, default last 30 days), `hourFrom`,
 | Endpoint | Response |
 | --- | --- |
 | `GET /api/admin/overview` | KPIs and searches-per-day series. |
+| `GET /api/admin/recent-searches` | Anonymous recent searches (rounded coords + H3 cells), max 100. |
 | `GET /api/admin/top-places` | `{ byLabel, byHex }` most searched destinations. |
 | `GET /api/admin/top-routes` | `{ routes, byHour }` viewed/selected routes. |
 | `GET /api/admin/od-flows` | `{ flows }` origin hex → destination hex with centres. |

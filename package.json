@@ -14,7 +14,9 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "bun --conditions=react-server scripts/seed.ts",
     "db:export-json": "bun --conditions=react-server scripts/export-json.ts",
-    "db:refresh-stats": "bun --conditions=react-server scripts/refresh-stats.ts"
+    "db:refresh-stats": "bun --conditions=react-server scripts/refresh-stats.ts",
+    "db:demo-events": "bun --conditions=react-server scripts/seed-demo-events.ts",
+    "db:demo-events:clear": "bun --conditions=react-server scripts/clear-demo-events.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
